@@ -1,0 +1,1950 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="GameGuard — bezpłatna platforma edukacyjna z cyberbezpieczeństwa dla graczy. Naucz się chronić swoje konto i dane osobowe online." />
+  <title>GameGuard — Cyberbezpieczeństwo dla Graczy</title>
+  <style>
+/* ============================================
+   GAMEGUARD — Global Stylesheet
+   Cybersecurity Education for Gamers
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap');
+
+/* ── CSS Variables ── */
+:root {
+  --bg-primary:    #080b10;
+  --bg-secondary:  #0d1117;
+  --bg-card:       #111820;
+  --bg-card-hover: #161e2a;
+  --border:        #1e2d3d;
+  --border-glow:   rgba(0, 210, 255, 0.3);
+
+  --cyan:          #00d2ff;
+  --cyan-dark:     #0099cc;
+  --green:         #00ff88;
+  --green-dark:    #00cc6a;
+  --orange:        #ff6a00;
+  --red:           #ff2d55;
+  --yellow:        #ffd60a;
+  --purple:        #7c3aed;
+
+  --text-primary:  #e8f4f8;
+  --text-secondary:#8fa8b8;
+  --text-muted:    #4a6070;
+
+  --font-display:  'Orbitron', monospace;
+  --font-body:     'Rajdhani', sans-serif;
+  --font-mono:     'Share Tech Mono', monospace;
+
+  --radius:        8px;
+  --radius-lg:     16px;
+  --transition:    0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --glow-cyan:     0 0 20px rgba(0, 210, 255, 0.4), 0 0 60px rgba(0, 210, 255, 0.1);
+  --glow-green:    0 0 20px rgba(0, 255, 136, 0.4), 0 0 60px rgba(0, 255, 136, 0.1);
+}
+
+/* ── Reset & Base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Scanlines overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.08) 2px,
+    rgba(0, 0, 0, 0.08) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+a { color: var(--cyan); text-decoration: none; transition: color var(--transition); }
+a:hover { color: var(--green); }
+
+img { max-width: 100%; display: block; }
+
+/* ── Header ── */
+#site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(8, 11, 16, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+}
+
+.header-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  height: 70px;
+}
+
+/* Logo group */
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+.gameguard-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+}
+
+.gameguard-logo .shield-icon {
+  width: 38px;
+  height: 38px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.gameguard-logo .shield-icon svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 8px rgba(0, 210, 255, 0.6));
+}
+
+.gameguard-logo .logo-text {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.gameguard-logo .logo-text span {
+  color: var(--cyan);
+}
+
+.header-divider {
+  width: 1px;
+  height: 40px;
+  background: var(--border);
+  flex-shrink: 0;
+}
+
+.header-uni-logos {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.header-uni-logos img {
+  height: 42px;
+  width: auto;
+  object-fit: contain;
+  filter: brightness(0.95);
+}
+
+.header-ps-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.header-ps-block img {
+  height: 34px;
+  width: auto;
+  object-fit: contain;
+}
+
+.header-ps-block a {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+  transition: color var(--transition);
+}
+
+.header-ps-block a:hover {
+  color: var(--cyan);
+}
+
+/* Navigation */
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: auto;
+}
+
+.nav-link {
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  padding: 0.5rem 0.85rem;
+  border-radius: var(--radius);
+  transition: all var(--transition);
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: var(--cyan);
+  border-radius: 2px;
+  transition: width var(--transition);
+  box-shadow: var(--glow-cyan);
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--cyan);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 70%;
+}
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 0.5rem;
+  margin-left: auto;
+  background: none;
+  border: none;
+}
+
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--cyan);
+  border-radius: 2px;
+  transition: all var(--transition);
+}
+
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobile menu */
+.mobile-menu {
+  display: none;
+  flex-direction: column;
+  gap: 0;
+  background: rgba(8, 11, 16, 0.98);
+  border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem;
+}
+
+.mobile-menu.open { display: flex; }
+
+.mobile-menu .nav-link {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.75rem;
+}
+
+/* ── Footer ── */
+#site-footer {
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border);
+  padding: 3rem 2rem 1.5rem;
+  margin-top: 6rem;
+}
+
+.footer-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+
+.footer-brand .gameguard-logo {
+  margin-bottom: 1rem;
+}
+
+.footer-brand p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  max-width: 320px;
+}
+
+.footer-col h4 {
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+  color: var(--cyan);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.footer-col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.footer-col ul li a {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  transition: color var(--transition);
+}
+
+.footer-col ul li a:hover { color: var(--cyan); }
+
+.footer-logos {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.footer-logos img {
+  height: 36px;
+  width: auto;
+  opacity: 0.8;
+  filter: brightness(0.9);
+}
+
+.footer-bottom {
+  border-top: 1px solid var(--border);
+  padding-top: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer-bottom p {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.footer-bottom a {
+  color: var(--text-muted);
+  transition: color var(--transition);
+}
+
+.footer-bottom a:hover { color: var(--cyan); }
+
+/* ── Common Components ── */
+
+/* Section Container */
+.section {
+  padding: 6rem 2rem;
+}
+
+.section-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Section Label */
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 3px;
+  color: var(--cyan);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.section-label::before {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 1px;
+  background: var(--cyan);
+}
+
+/* Section Title */
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+}
+
+.section-title .accent { color: var(--cyan); }
+
+/* Section Subtitle */
+.section-subtitle {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  max-width: 600px;
+  line-height: 1.7;
+}
+
+/* Cyber Button */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 0.85rem 1.8rem;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all var(--transition);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--cyan);
+  color: var(--bg-primary);
+  border-color: var(--cyan);
+}
+
+.btn-primary:hover {
+  background: transparent;
+  color: var(--cyan);
+  box-shadow: var(--glow-cyan);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--cyan);
+  border-color: var(--cyan);
+}
+
+.btn-outline:hover {
+  background: rgba(0, 210, 255, 0.1);
+  box-shadow: var(--glow-cyan);
+  color: var(--cyan);
+}
+
+.btn-green {
+  background: var(--green);
+  color: var(--bg-primary);
+  border-color: var(--green);
+}
+
+.btn-green:hover {
+  background: transparent;
+  color: var(--green);
+  box-shadow: var(--glow-green);
+}
+
+/* Card */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  transition: all var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0, 210, 255, 0.03), transparent 60%);
+  opacity: 0;
+  transition: opacity var(--transition);
+  pointer-events: none;
+}
+
+.card:hover {
+  border-color: var(--border-glow);
+  background: var(--bg-card-hover);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4), var(--glow-cyan);
+}
+
+.card:hover::before { opacity: 1; }
+
+/* Cyber Tag */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 1px;
+  padding: 0.2rem 0.65rem;
+  border-radius: 20px;
+  border: 1px solid;
+  text-transform: uppercase;
+}
+
+.tag-cyan { color: var(--cyan); border-color: rgba(0, 210, 255, 0.3); background: rgba(0, 210, 255, 0.06); }
+.tag-green { color: var(--green); border-color: rgba(0, 255, 136, 0.3); background: rgba(0, 255, 136, 0.06); }
+.tag-orange { color: var(--orange); border-color: rgba(255, 106, 0, 0.3); background: rgba(255, 106, 0, 0.06); }
+.tag-red { color: var(--red); border-color: rgba(255, 45, 85, 0.3); background: rgba(255, 45, 85, 0.06); }
+
+/* Progress / Step number */
+.step-num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.step-num-cyan {
+  background: rgba(0, 210, 255, 0.1);
+  border: 2px solid var(--cyan);
+  color: var(--cyan);
+  box-shadow: 0 0 16px rgba(0, 210, 255, 0.3);
+}
+
+/* Animated glitch text */
+.glitch {
+  position: relative;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.glitch::before {
+  color: var(--cyan);
+  animation: glitch-before 4s infinite;
+  clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+}
+
+.glitch::after {
+  color: var(--red);
+  animation: glitch-after 4s infinite;
+  clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+}
+
+@keyframes glitch-before {
+  0%, 85%, 100% { transform: translate(0); opacity: 0; }
+  87% { transform: translate(-3px, 1px); opacity: 0.8; }
+  89% { transform: translate(3px, -1px); opacity: 0.8; }
+  91% { transform: translate(0); opacity: 0; }
+}
+
+@keyframes glitch-after {
+  0%, 85%, 100% { transform: translate(0); opacity: 0; }
+  88% { transform: translate(3px, 2px); opacity: 0.6; }
+  90% { transform: translate(-3px, -2px); opacity: 0.6; }
+  92% { transform: translate(0); opacity: 0; }
+}
+
+/* Fade-in animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 10px rgba(0, 210, 255, 0.3); }
+  50%       { box-shadow: 0 0 30px rgba(0, 210, 255, 0.7), 0 0 60px rgba(0, 210, 255, 0.2); }
+}
+
+@keyframes scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+.animate-up { animation: fadeUp 0.6s ease forwards; }
+.animate-in { animation: fadeIn 0.6s ease forwards; }
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; }
+.delay-5 { animation-delay: 0.5s; }
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 768px) {
+  .header-nav { display: none; }
+  .hamburger { display: flex; }
+  .header-uni-logos { gap: 0.5rem; }
+  .header-uni-logos img { height: 28px; }
+  .header-ps-block img { height: 22px; }
+  .header-ps-block a { display: none; }
+  .header-divider { display: none; }
+
+  .section { padding: 4rem 1.25rem; }
+  .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+}
+
+@media (max-width: 480px) {
+  #site-header { padding: 0 1rem; }
+  .gameguard-logo .logo-text { font-size: 1rem; }
+  .header-uni-logos { display: none; }
+  .hamburger { margin-left: auto; }
+  .hero { padding: 5rem 1rem 2.5rem; }
+  .stat-item { padding: 0.75rem 0.75rem; }
+}
+
+/* === index.css === */
+/* ============================================
+   GAMEGUARD — index.css (homepage only)
+   ============================================ */
+
+/* ── Hero ── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 6rem 2rem 4rem;
+}
+
+#matrix-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.35;
+}
+
+.hero-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 900px;
+  height: 600px;
+  background: radial-gradient(ellipse at center,
+    rgba(0, 210, 255, 0.07) 0%,
+    rgba(0, 255, 136, 0.03) 40%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 900px;
+  width: 100%;
+}
+
+.hero-badge {
+  margin-bottom: 1.5rem;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 12vw, 8rem);
+  font-weight: 900;
+  letter-spacing: 6px;
+  line-height: 1;
+  color: var(--text-primary);
+  text-shadow: 0 0 80px rgba(0, 210, 255, 0.2);
+  margin-bottom: 1.5rem;
+}
+
+.accent-cyan { color: var(--cyan); }
+
+.hero-subtitle {
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin: 0 auto 2.5rem;
+  line-height: 1.7;
+}
+
+.hero-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 4rem;
+}
+
+/* Stats bar */
+.hero-stats {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  background: rgba(13, 17, 23, 0.8);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.2rem 1.8rem;
+  flex: 1;
+}
+
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--cyan);
+  line-height: 1;
+  margin-bottom: 0.3rem;
+}
+
+.stat-label {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.stat-divider {
+  width: 1px;
+  height: 40px;
+  background: var(--border);
+}
+
+/* Scroll indicator */
+.scroll-indicator {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  z-index: 2;
+}
+
+.scroll-indicator span {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.scroll-dot {
+  width: 20px;
+  height: 32px;
+  border: 1px solid var(--text-muted);
+  border-radius: 10px;
+  position: relative;
+}
+
+.scroll-dot::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 6px;
+  background: var(--cyan);
+  border-radius: 2px;
+  animation: scroll-dot-anim 2s ease infinite;
+}
+
+@keyframes scroll-dot-anim {
+  0%   { top: 5px; opacity: 1; }
+  80%  { top: 18px; opacity: 0; }
+  100% { top: 5px; opacity: 0; }
+}
+
+/* ── Journey / Steps ── */
+.jak-zaczac {
+  background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 50%, var(--bg-primary) 100%);
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 5rem;
+}
+
+.section-header .section-label { justify-content: center; }
+.section-header .section-label::before { display: none; }
+
+.section-header .section-subtitle {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.journey-track {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.journey-line {
+  position: absolute;
+  left: 23px;
+  top: 24px;
+  bottom: 24px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--cyan), rgba(0,210,255,0.1));
+  z-index: 0;
+}
+
+.journey-step {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+  position: relative;
+  z-index: 1;
+}
+
+.journey-step-num {
+  flex-shrink: 0;
+  padding-top: 1.5rem;
+}
+
+.journey-step-content {
+  flex: 1;
+}
+
+.step-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.step-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.step-icon-blue   { background: rgba(0,210,255,0.1); color: var(--cyan);   border: 1px solid rgba(0,210,255,0.3); }
+.step-icon-green  { background: rgba(0,255,136,0.1); color: var(--green);  border: 1px solid rgba(0,255,136,0.3); }
+.step-icon-yellow { background: rgba(255,214,10,0.1);color: var(--yellow); border: 1px solid rgba(255,214,10,0.3); }
+.step-icon-purple { background: rgba(124,58,237,0.1);color: #a78bfa;       border: 1px solid rgba(124,58,237,0.3); }
+
+.step-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-top: 0.3rem;
+  letter-spacing: 1px;
+}
+
+.step-desc {
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 1.25rem;
+  font-size: 0.95rem;
+}
+
+.step-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.step-btn {
+  align-self: flex-start;
+}
+
+.step-note {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  margin-top: 0.75rem;
+}
+
+/* Featured card glow */
+.card-featured {
+  border-color: rgba(0, 255, 136, 0.25);
+  background: linear-gradient(135deg, rgba(0,255,136,0.04), var(--bg-card));
+}
+
+.card-featured:hover {
+  border-color: rgba(0, 255, 136, 0.5);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4), var(--glow-green);
+}
+
+/* Topic pills */
+.topic-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+/* ── Modules Grid ── */
+.modules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.25rem;
+  margin-top: 3rem;
+}
+
+.module-card {
+  position: relative;
+  padding: 1.5rem;
+}
+
+.module-num {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+}
+
+.module-icon {
+  font-size: 1.75rem;
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+.module-card h4 {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+  line-height: 1.3;
+}
+
+.module-card p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.module-teaser {
+  border: 1px dashed var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  background: transparent;
+}
+
+.module-more-count {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: var(--cyan);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+  opacity: 0.6;
+}
+
+.module-teaser h4 {
+  color: var(--text-secondary) !important;
+}
+
+/* ── Why Section ── */
+.why-section {
+  background: var(--bg-secondary);
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+.feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.feature-item {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.feature-check {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(0, 255, 136, 0.1);
+  border: 1px solid rgba(0, 255, 136, 0.3);
+  color: var(--green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.feature-item strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  letter-spacing: 0.5px;
+  color: var(--text-primary);
+  margin-bottom: 0.2rem;
+}
+
+.feature-item p {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Threat Board */
+.threat-board {
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255,255,255,0.04);
+}
+
+.threat-board-header {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.75rem 1rem;
+  background: rgba(0,0,0,0.3);
+  border-bottom: 1px solid var(--border);
+}
+
+.threat-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.threat-dot.red    { background: #ff5f57; }
+.threat-dot.yellow { background: #ffbd2e; }
+.threat-dot.green  { background: #28ca41; }
+
+.threat-board-body {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.threat-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border-radius: var(--radius);
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--border);
+  animation: slideIn 0.4s ease calc(var(--delay, 0s)) both;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-16px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.threat-icon { font-size: 1.25rem; flex-shrink: 0; width: 28px; text-align: center; }
+
+.threat-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.threat-name {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.5px;
+  color: var(--text-primary);
+}
+
+.threat-desc {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--text-muted);
+}
+
+.threat-status {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 1px;
+  padding: 0.2rem 0.6rem;
+  border-radius: 12px;
+  border: 1px solid;
+  white-space: nowrap;
+}
+
+.status-blocked { color: var(--green); border-color: rgba(0,255,136,0.3); background: rgba(0,255,136,0.06); }
+.status-warn    { color: var(--yellow); border-color: rgba(255,214,10,0.3); background: rgba(255,214,10,0.06); }
+.status-safe    { color: var(--cyan); border-color: rgba(0,210,255,0.3); background: rgba(0,210,255,0.06); }
+
+.threat-board-line {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--border);
+  margin-top: 0.25rem;
+}
+
+.cursor-blink {
+  color: var(--cyan);
+  animation: blink 1s step-end infinite;
+  font-family: var(--font-mono);
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .why-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .hero-title { letter-spacing: 3px; }
+}
+
+@media (max-width: 768px) {
+  .journey-line { display: none; }
+  .journey-step { flex-direction: column; gap: 0.75rem; }
+  .journey-step-num { padding-top: 0; }
+  .modules-grid { grid-template-columns: 1fr; }
+  .hero-stats { max-width: 100%; }
+  .stat-item { padding: 1rem 1.2rem; }
+}
+
+@media (max-width: 480px) {
+  .hero-title { font-size: 3.2rem; letter-spacing: 2px; }
+  .hero-cta { flex-direction: column; align-items: center; }
+  .hero-cta .btn { width: 100%; justify-content: center; }
+  .stat-num { font-size: 1.4rem; }
+}
+
+  </style>
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>" />
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     HEADER
+══════════════════════════════════════ -->
+<header id="site-header">
+  <div class="header-inner">
+
+    <!-- GameGuard Logo -->
+    <a href="index.html" class="gameguard-logo">
+      <div class="shield-icon">
+        <svg viewBox="0 0 40 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 2L4 9V22C4 31.5 11 40.3 20 44C29 40.3 36 31.5 36 22V9L20 2Z" fill="rgba(0,210,255,0.12)" stroke="#00d2ff" stroke-width="1.5"/>
+          <path d="M20 8L10 12.5V21C10 27.2 14.5 33 20 35.5C25.5 33 30 27.2 30 21V12.5L20 8Z" fill="rgba(0,210,255,0.18)" stroke="#00d2ff" stroke-width="1"/>
+          <path d="M15.5 21.5L18.5 24.5L25 18" stroke="#00ff88" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="logo-text">GAME<span>GUARD</span></div>
+    </a>
+
+    <div class="header-divider"></div>
+
+    <!-- University & PS Logos -->
+    <div class="header-uni-logos">
+      <img src="assets/img/logo-vizja.webp" alt="Uniwersytet Vizja" title="Uniwersytet Vizja" />
+
+      <div class="header-divider" style="height:30px;"></div>
+
+      <div class="header-ps-block">
+        <img src="assets/img/logo-ps.png" alt="Projekty Społeczne Studentów Uniwersytetu Vizja" />
+        <a href="https://projektyspoleczne.vizja.pl/" target="_blank" rel="noopener">projektyspoleczne.vizja.pl ↗</a>
+      </div>
+    </div>
+
+    <!-- Desktop Nav -->
+    <nav class="header-nav" id="desktop-nav">
+      <a href="index.html"      class="nav-link">Strona Główna</a>
+      <a href="kurs.html"       class="nav-link">Kurs</a>
+      <a href="ebook.html"      class="nav-link">Ebook</a>
+      <a href="o-projekcie.html" class="nav-link">O Projekcie</a>
+    </nav>
+
+    <!-- Hamburger -->
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile Menu -->
+<nav class="mobile-menu" id="mobile-menu">
+  <a href="index.html"      class="nav-link">Strona Główna</a>
+  <a href="kurs.html"       class="nav-link">Kurs</a>
+  <a href="ebook.html"      class="nav-link">Ebook</a>
+  <a href="o-projekcie.html" class="nav-link">O Projekcie</a>
+</nav>
+
+<!-- ══════════════════════════════════════
+     HERO
+══════════════════════════════════════ -->
+<section class="hero" id="hero">
+  <!-- Matrix Rain Background -->
+  <canvas id="matrix-canvas"></canvas>
+  <!-- Radial glow -->
+  <div class="hero-glow"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge reveal animate-up">
+      <span class="tag tag-cyan">
+        <svg width="8" height="8" viewBox="0 0 8 8" fill="currentColor"><circle cx="4" cy="4" r="4"/></svg>
+        <span>Projekt Społeczny · Bezpłatny</span>
+      </span>
+    </div>
+
+    <h1 class="hero-title reveal delay-1">
+      <span class="glitch" data-text="GAME">GAME</span><span class="accent-cyan">GUARD</span>
+    </h1>
+
+    <p class="hero-subtitle reveal delay-2">
+      Kurs cyberbezpieczeństwa dla graczy. Naucz się chronić swoje konta, rozpoznawać zagrożenia i bezpiecznie grać online.
+    </p>
+
+    <div class="hero-cta reveal delay-3">
+      <a href="#jak-zaczac" class="btn btn-primary">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 9l3 3m0 0l-3 3m3-3H8m13 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span>Zacznij teraz</span>
+      </a>
+      <a href="kurs.html" class="btn btn-outline">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        <span>Przejdź do kursu</span>
+      </a>
+    </div>
+
+    <!-- Stats bar -->
+    <div class="hero-stats reveal delay-4">
+      <div class="stat-item">
+        <span class="stat-num" data-count="18">18</span>
+        <span class="stat-label">Modułów kursu</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num" data-count="90">90</span>
+        <span class="stat-label">Pytań quizowych</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num" data-count="100">100</span>
+        <span class="stat-label">% Bezpłatny</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="scroll-indicator reveal delay-5">
+    <div class="scroll-dot"></div>
+    <span>Przewiń w dół</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     JAK ZACZAC — 4-step journey
+══════════════════════════════════════ -->
+<section class="section jak-zaczac" id="jak-zaczac">
+  <div class="section-inner">
+
+    <div class="section-header reveal">
+      <span class="section-label">Jak to działa?</span>
+      <h2 class="section-title"><span>Twoja droga do</span> <span class="accent">cyber-bezpieczeństwa</span></h2>
+      <p class="section-subtitle">Cztery proste kroki, które przeprowadzą Cię od podstaw do zaawansowanej wiedzy z zakresu bezpieczeństwa w grach online.</p>
+    </div>
+
+    <!-- Timeline Steps -->
+    <div class="journey-track">
+      <div class="journey-line"></div>
+
+      <!-- Step 1 -->
+      <div class="journey-step reveal delay-1" id="step-ankieta-wstepna">
+        <div class="journey-step-num">
+          <div class="step-num step-num-cyan">01</div>
+        </div>
+        <div class="journey-step-content card">
+          <div class="step-header">
+            <div class="step-icon step-icon-blue">
+              <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+            </div>
+            <div>
+              <span class="tag tag-cyan">Krok 1</span>
+              <h3 class="step-title">Ankieta Wstępna</h3>
+            </div>
+          </div>
+          <p class="step-desc">Zanim zaczniesz kurs, wypełnij krótką ankietę, która sprawdzi Twój aktualny poziom wiedzy z cyberbezpieczeństwa. Pomaga nam dopasować materiał i pozwoli Ci zobaczyć postępy po ukończeniu kursu.</p>
+          <div class="step-meta">
+            <span class="meta-item">
+              <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span>~5 minut</span>
+            </span>
+            <span class="meta-item">
+              <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span>Anonimowa</span>
+            </span>
+          </div>
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSfxQD-fLBTkTtlgv8yf6URebpD_SrZh40Hg-0diTidUzvVXFQ/viewform?usp=dialog" target="_blank" rel="noopener noreferrer" class="btn btn-outline step-btn" id="btn-ankieta-wstepna">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            <span>Wypełnij ankietę wstępną</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="journey-step journey-step-right reveal delay-2" id="step-kurs">
+        <div class="journey-step-num">
+          <div class="step-num step-num-cyan">02</div>
+        </div>
+        <div class="journey-step-content card card-featured">
+          <div class="step-header">
+            <div class="step-icon step-icon-green">
+              <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            </div>
+            <div>
+              <span class="tag tag-green">Krok 2 · Główny</span>
+              <h3 class="step-title">Kurs Online</h3>
+            </div>
+          </div>
+          <p class="step-desc">18 modułów, napisanych z myślą o graczach w wieku 10–25 lat. Od podstaw po tematy średniozaawansowane — hasła, phishing, social engineering, bezpieczeństwo konta i wiele więcej. Każdy moduł kończy się quizem sprawdzającym wiedzę.</p>
+
+          <!-- Topic pills preview -->
+          <div class="topic-pills">
+            <span class="tag tag-cyan">🎯 Dlaczego gracze są celem?</span>
+            <span class="tag tag-orange">🔐 Hasła</span>
+            <span class="tag tag-cyan">📱 2FA</span>
+            <span class="tag tag-red">🎣 Phishing</span>
+            <span class="tag tag-cyan">🛒 Handel skinami</span>
+            <span class="tag tag-orange">🦠 Malware</span>
+            <span class="tag tag-cyan">+12 więcej</span>
+          </div>
+
+          <div class="step-meta">
+            <span class="meta-item">
+              <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+              <span>18 modułów</span>
+            </span>
+            <span class="meta-item">
+              <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span>90+ pytań quizowych</span>
+            </span>
+            <span class="meta-item">
+              <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              <span>Podstawy–Średni</span>
+            </span>
+          </div>
+
+          <a href="kurs.html" class="btn btn-green step-btn">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span>Rozpocznij kurs</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="journey-step reveal delay-3" id="step-ankieta-koncowa">
+        <div class="journey-step-num">
+          <div class="step-num step-num-cyan">03</div>
+        </div>
+        <div class="journey-step-content card">
+          <div class="step-header">
+            <div class="step-icon step-icon-yellow">
+              <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+            </div>
+            <div>
+              <span class="tag tag-orange">Krok 3</span>
+              <h3 class="step-title">Ankieta Końcowa</h3>
+            </div>
+          </div>
+          <p class="step-desc">Po ukończeniu kursu rozwiąż ankietę końcową — identyczną lub podobną do wstępnej. Porównanie wyników pokaże Ci, jak dużo się nauczyłeś i jakie obszary warto pogłębić.</p>
+          <div class="step-meta">
+            <span class="meta-item">
+              <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              ~5 minut
+            </span>
+            <span class="meta-item">
+              <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/></svg>
+              <span>Mierzy postępy</span>
+            </span>
+          </div>
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSfrwj_5KwKS1swfvaqKuKf2dgVxAGB-_zQZndIQi72rQtDkfw/viewform?usp=dialog" target="_blank" rel="noopener noreferrer" class="btn btn-outline step-btn" id="btn-ankieta-koncowa">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            <span>Wypełnij ankietę końcową</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="journey-step journey-step-right reveal delay-4" id="step-ebook">
+        <div class="journey-step-num">
+          <div class="step-num step-num-cyan">04</div>
+        </div>
+        <div class="journey-step-content card">
+          <div class="step-header">
+            <div class="step-icon step-icon-purple">
+              <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+            </div>
+            <div>
+              <span class="tag tag-cyan">Krok 4 · Opcjonalny</span>
+              <h3 class="step-title">Ebook — Pogłębienie</h3>
+            </div>
+          </div>
+          <p class="step-desc">Chcesz więcej? Ebook to rozbudowanie każdego tematu z kursu do poziomu zaawansowanego: analiza headarów e-mail, SPF/DKIM, techniki analizy złośliwego oprogramowania, zaawansowane metody 2FA i znacznie więcej.</p>
+          <div class="step-meta">
+            <span class="meta-item">
+              <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              <span>Zaawansowany poziom</span>
+            </span>
+            <span class="meta-item">
+              <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+              <span>Dla dociekliwych</span>
+            </span>
+          </div>
+          <a href="ebook.html" class="btn btn-outline step-btn">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+            <span>Otwórz Ebook</span>
+          </a>
+        </div>
+      </div>
+
+    </div><!-- /journey-track -->
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     CZEGO SIĘ NAUCZYSZ
+══════════════════════════════════════ -->
+<section class="section topics-preview">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-label">Program kursu</span>
+      <h2 class="section-title"><span>18 modułów</span> <span class="accent">czeka na Ciebie</span></h2>
+      <p class="section-subtitle">Każdy temat opracowany z myślą o graczach — przykłady z gier, scen z Discorda, Steam i innych platform, które znasz.</p>
+    </div>
+
+    <div class="modules-grid">
+      <div class="module-card card reveal delay-1">
+        <div class="module-num">01</div>
+        <div class="module-icon">🎯</div>
+        <h4>Dlaczego gracze są na celowniku?</h4>
+        <p>Dowiedz się, dlaczego konta gamingowe są tak atrakcyjnym celem dla cyberprzestępców.</p>
+      </div>
+      <div class="module-card card reveal delay-2">
+        <div class="module-num">02</div>
+        <div class="module-icon">🔑</div>
+        <h4>Hasła — pełny poradnik</h4>
+        <p>Silne hasła, menedżery haseł i jak nigdy więcej nie paść ofiarą credential stuffing.</p>
+      </div>
+      <div class="module-card card reveal delay-3">
+        <div class="module-num">03</div>
+        <div class="module-icon">🛡️</div>
+        <h4>Uwierzytelnianie dwuskładnikowe</h4>
+        <p>Kompletny przewodnik po 2FA — od SMS przez aplikacje TOTP po klucze sprzętowe.</p>
+      </div>
+      <div class="module-card card reveal delay-1">
+        <div class="module-num">04</div>
+        <div class="module-icon">🎣</div>
+        <h4>Phishing — rozpoznaj pułapkę</h4>
+        <p>Jak rozpoznać fałszywe e-maile, strony i wiadomości zanim w nie wpadniesz.</p>
+      </div>
+      <div class="module-card card reveal delay-2">
+        <div class="module-num">05</div>
+        <div class="module-icon">🎁</div>
+        <h4>Fałszywe giveaway'e i konkursy</h4>
+        <p>Jak rozpoznać scam "wygrałeś skina za 3000 PLN!" i nie dać się nabrać.</p>
+      </div>
+      <div class="module-card card reveal delay-3">
+        <div class="module-num">06</div>
+        <div class="module-icon">💎</div>
+        <h4>Handel skinami — bezpieczne transakcje</h4>
+        <p>Bezpieczny handel na Steam, Skinport i innych platformach. Jak unikać scammerów.</p>
+      </div>
+      <div class="module-card card reveal delay-1">
+        <div class="module-num">07</div>
+        <div class="module-icon">🦠</div>
+        <h4>Malware i keyloggery</h4>
+        <p>Jak działają złośliwe programy, jak się instalują i jak się przed nimi chronić.</p>
+      </div>
+      <div class="module-card card reveal delay-2">
+        <div class="module-num">08</div>
+        <div class="module-icon">⚠️</div>
+        <h4>Cheaty i mody — pełne ryzyko</h4>
+        <p>Czy pobieranie cheatów to bezpieczne? Krótka odpowiedź: nie. Dłuższa w module.</p>
+      </div>
+      <div class="module-card card reveal delay-3">
+        <div class="module-num">09</div>
+        <div class="module-icon">🌐</div>
+        <h4>Bezpieczeństwo przeglądarki</h4>
+        <p>Ustawienia, rozszerzenia i nawyki, które chronią Cię podczas przeglądania netu.</p>
+      </div>
+
+      <!-- More modules teaser -->
+      <div class="module-card card module-teaser reveal delay-1">
+        <div class="module-more-count">+9</div>
+        <h4>Jeszcze 9 modułów…</h4>
+        <p>Płatności w grach, kompleksowa ochrona konta, prywatność, cyberprzemoc i więcej.</p>
+        <a href="kurs.html" class="btn btn-outline" style="margin-top:1rem;">Zobacz pełny kurs →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     WHY GAMEGUARD
+══════════════════════════════════════ -->
+<section class="section why-section">
+  <div class="section-inner">
+    <div class="why-grid">
+      <div class="why-text reveal">
+        <span class="section-label">Dla kogo?</span>
+        <h2 class="section-title"><span>Stworzony</span> <span class="accent">przez studentów</span><br><span>dla graczy</span></h2>
+        <p style="color:var(--text-secondary); line-height:1.8; margin-bottom:1.5rem;">
+          GameGuard to projekt społeczny studentów <strong>Uniwersytetu Vizja</strong> — bezpłatna platforma edukacyjna, której celem jest podniesienie świadomości cyberbezpieczeństwa wśród graczy komputerowych.
+        </p>
+        <p style="color:var(--text-secondary); line-height:1.8; margin-bottom:2rem;">
+          Nie musisz być specjalistą IT. Kurs napisany jest językiem gracza — bez żargonu, z przykładami z gier, które znasz.
+        </p>
+        <div class="feature-list">
+          <div class="feature-item">
+            <div class="feature-check">✓</div>
+            <div>
+              <strong>Bezpłatny i otwarty</strong>
+              <p>Żadnych opłat, rejestracji ani subskrypcji. Wiedza dla każdego.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-check">✓</div>
+            <div>
+              <strong>Dedykowany graczom</strong>
+              <p>Przykłady z CS2, Fortnite, Steam, Discord, Roblox i innych platform.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-check">✓</div>
+            <div>
+              <strong>Sprawdzona wiedza</strong>
+              <p>Materiały oparte na aktualnych zagrożeniach i standardach bezpieczeństwa.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-check">✓</div>
+            <div>
+              <strong>Quizy kontrolne</strong>
+              <p>Po każdym module sprawdź swoją wiedzę — 3–5 pytań do rozwiązania.</p>
+            </div>
+          </div>
+        </div>
+        <a href="o-projekcie.html" class="btn btn-outline" style="margin-top:2rem;">Dowiedz się więcej o projekcie →</a>
+      </div>
+
+      <div class="why-visual reveal delay-2">
+        <div class="threat-board">
+          <div class="threat-board-header">
+            <span class="threat-dot red"></span>
+            <span class="threat-dot yellow"></span>
+            <span class="threat-dot green"></span>
+            <span style="font-family:var(--font-mono);font-size:0.65rem;color:var(--text-muted);margin-left:0.5rem;">gameguard://threats.monitor</span>
+          </div>
+          <div class="threat-board-body">
+            <div class="threat-row" style="--delay:0s">
+              <span class="threat-icon">🎣</span>
+              <div class="threat-info">
+                <span class="threat-name">Phishing atak</span>
+                <span class="threat-desc">Fałszywy link do Steam</span>
+              </div>
+              <span class="threat-status status-blocked">ZABLOKOWANY</span>
+            </div>
+            <div class="threat-row" style="--delay:0.4s">
+              <span class="threat-icon">🔑</span>
+              <div class="threat-info">
+                <span class="threat-name">Słabe hasło</span>
+                <span class="threat-desc">password123 — nigdy więcej!</span>
+              </div>
+              <span class="threat-status status-warn">RYZYKO</span>
+            </div>
+            <div class="threat-row" style="--delay:0.8s">
+              <span class="threat-icon">🦠</span>
+              <div class="threat-info">
+                <span class="threat-name">Keylogger</span>
+                <span class="threat-desc">W pobranym "cheatie"</span>
+              </div>
+              <span class="threat-status status-blocked">WYKRYTY</span>
+            </div>
+            <div class="threat-row" style="--delay:1.2s">
+              <span class="threat-icon">🎭</span>
+              <div class="threat-info">
+                <span class="threat-name">Social Engineering</span>
+                <span class="threat-desc">Fake trader na Discord</span>
+              </div>
+              <span class="threat-status status-warn">UWAGA</span>
+            </div>
+            <div class="threat-row" style="--delay:1.6s">
+              <span class="threat-icon">🛡️</span>
+              <div class="threat-info">
+                <span class="threat-name">2FA Aktywne</span>
+                <span class="threat-desc">Konto zabezpieczone</span>
+              </div>
+              <span class="threat-status status-safe">BEZPIECZNY</span>
+            </div>
+            <div class="threat-board-line">
+              <span class="font-mono" style="font-family:var(--font-mono);font-size:0.65rem;color:var(--cyan);">>> Ochrona aktywna. 3 zagrożenia neutralizowane.
+              </span>
+              <span class="cursor-blink">▋</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     FOOTER
+══════════════════════════════════════ -->
+<footer id="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <a href="index.html" class="gameguard-logo">
+          <div class="shield-icon" style="width:32px;height:32px;">
+            <svg viewBox="0 0 40 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20 2L4 9V22C4 31.5 11 40.3 20 44C29 40.3 36 31.5 36 22V9L20 2Z" fill="rgba(0,210,255,0.12)" stroke="#00d2ff" stroke-width="1.5"/>
+              <path d="M15.5 21.5L18.5 24.5L25 18" stroke="#00ff88" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="logo-text" style="font-size:1rem;">GAME<span>GUARD</span></div>
+        </a>
+        <p>Bezpłatna platforma edukacyjna z zakresu cyberbezpieczeństwa dla graczy. Projekt studencki Uniwersytetu Vizja.</p>
+        <div class="footer-logos">
+          <img src="assets/img/logo-vizja.webp" alt="Uniwersytet Vizja" />
+          <img src="assets/img/logo-ps.png" alt="Projekty Społeczne" />
+        </div>
+        <a href="https://projektyspoleczne.vizja.pl/" target="_blank" rel="noopener" style="font-family:var(--font-mono);font-size:0.65rem;color:var(--cyan);margin-top:0.5rem;display:inline-block;">
+          projektyspoleczne.vizja.pl ↗
+        </a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Nawigacja</h4>
+        <ul>
+          <li><a href="index.html">Strona Główna</a></li>
+          <li><a href="kurs.html">Kurs</a></li>
+          <li><a href="ebook.html">Ebook</a></li>
+          <li><a href="o-projekcie.html">O Projekcie</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Projekt</h4>
+        <ul>
+          <li><a href="https://projektyspoleczne.vizja.pl/" target="_blank" rel="noopener">Projekty Społeczne Vizja</a></li>
+          <li><a href="https://www.vizja.pl/" target="_blank" rel="noopener">Uniwersytet Vizja</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 GameGuard · Projekt Społeczny Studentów Uniwersytetu Vizja</p>
+      <p style="font-family:var(--font-mono);font-size:0.65rem;color:var(--text-muted);">
+        <a href="https://projektyspoleczne.vizja.pl/" target="_blank" rel="noopener">projektyspoleczne.vizja.pl</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════
+     SCRIPTS
+══════════════════════════════════════ -->
+<script>
+/* ============================================
+   GAMEGUARD — main.js
+   Shared JavaScript for all pages
+   ============================================ */
+
+// ── Language Data ──────────────────────────────────────────────────
+const translations = {
+  pl: {
+    // Nav
+    nav_home: 'Strona Główna',
+    nav_course: 'Kurs',
+    nav_ebook: 'Ebook',
+    nav_about: 'O Projekcie',
+    // Footer
+    footer_desc: 'Bezpłatna platforma edukacyjna z zakresu cyberbezpieczeństwa dla graczy. Projekt studencki Uniwersytetu Vizja.',
+    footer_links: 'Nawigacja',
+    footer_contact: 'Projekt',
+    footer_copy: '© 2025 GameGuard · Projekt Społeczny Studentów Uniwersytetu Vizja',
+    footer_ps_link: 'projektyspoleczne.vizja.pl',
+  },
+  en: {
+    nav_home: 'Home',
+    nav_course: 'Course',
+    nav_ebook: 'Ebook',
+    nav_about: 'About',
+    footer_desc: 'Free cybersecurity education platform for gamers. A student social project of Vizja University.',
+    footer_links: 'Navigation',
+    footer_contact: 'Project',
+    footer_copy: '© 2025 GameGuard · Social Project by Vizja University Students',
+    footer_ps_link: 'projektyspoleczne.vizja.pl',
+  }
+};
+
+// ── Header Active Nav ───────────────────────────────────────────────
+function setActiveNav() {
+  const path = window.location.pathname.split('/').pop() || 'index.html';
+  document.querySelectorAll('.nav-link').forEach(link => {
+    const href = link.getAttribute('href');
+    if (href === path || (path === '' && href === 'index.html')) {
+      link.classList.add('active');
+    } else {
+      link.classList.remove('active');
+    }
+  });
+}
+
+// ── Hamburger Menu ──────────────────────────────────────────────────
+function initHamburger() {
+  const ham = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  if (!ham || !mobileMenu) return;
+
+  ham.addEventListener('click', () => {
+    ham.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+
+  // Close on nav link click
+  mobileMenu.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', () => {
+      ham.classList.remove('open');
+      mobileMenu.classList.remove('open');
+    });
+  });
+}
+
+// ── Scroll Animations ───────────────────────────────────────────────
+function initScrollAnimations() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+}
+
+// ── Typing effect ───────────────────────────────────────────────────
+function typeWriter(el, text, speed = 60) {
+  el.textContent = '';
+  let i = 0;
+  const timer = setInterval(() => {
+    if (i < text.length) {
+      el.textContent += text.charAt(i++);
+    } else {
+      clearInterval(timer);
+    }
+  }, speed);
+}
+
+// ── Matrix rain canvas ──────────────────────────────────────────────
+function initMatrixRain(canvasId) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+
+  function resize() {
+    canvas.width  = canvas.offsetWidth;
+    canvas.height = canvas.offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%^&*';
+  const fontSize = 13;
+  let cols = Math.floor(canvas.width / fontSize);
+  let drops = Array(cols).fill(1);
+
+  setInterval(() => {
+    cols = Math.floor(canvas.width / fontSize);
+    if (drops.length !== cols) drops = Array(cols).fill(1);
+
+    ctx.fillStyle = 'rgba(8, 11, 16, 0.05)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = 'rgba(0, 210, 255, 0.6)';
+    ctx.font = `${fontSize}px "Share Tech Mono", monospace`;
+
+    drops.forEach((y, i) => {
+      const char = chars[Math.floor(Math.random() * chars.length)];
+      ctx.fillStyle = Math.random() > 0.95
+        ? 'rgba(0, 255, 136, 0.9)'
+        : 'rgba(0, 210, 255, 0.55)';
+      ctx.fillText(char, i * fontSize, y * fontSize);
+      if (y * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+      drops[i]++;
+    });
+  }, 45);
+}
+
+// ── Smooth counter ──────────────────────────────────────────────────
+function animateCounter(el, target, duration = 2000) {
+  const start = performance.now();
+  const update = (time) => {
+    const progress = Math.min((time - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.floor(eased * target).toLocaleString();
+    if (progress < 1) requestAnimationFrame(update);
+    else el.textContent = target.toLocaleString();
+  };
+  requestAnimationFrame(update);
+}
+
+function initCounters() {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseInt(el.dataset.count, 10);
+        animateCounter(el, target);
+        observer.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('[data-count]').forEach(el => observer.observe(el));
+}
+
+// ── CSS reveal helper ───────────────────────────────────────────────
+const revealCSS = `
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+.reveal.delay-1 { transition-delay: 0.1s; }
+.reveal.delay-2 { transition-delay: 0.2s; }
+.reveal.delay-3 { transition-delay: 0.3s; }
+.reveal.delay-4 { transition-delay: 0.4s; }
+`;
+
+const styleTag = document.createElement('style');
+styleTag.textContent = revealCSS;
+document.head.appendChild(styleTag);
+
+// ── Init ────────────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  setActiveNav();
+  initHamburger();
+  initScrollAnimations();
+  initCounters();
+});
+
+</script>
+<script>
+  // Page-specific: Matrix canvas
+  document.addEventListener('DOMContentLoaded', () => {
+    initMatrixRain('matrix-canvas');
+  });
+
+</script>
+</body>
+</html>

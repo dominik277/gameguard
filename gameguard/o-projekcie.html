@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>GameGuard — O Projekcie</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>"/>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#080b10;--bg2:#0d1117;--bgcard:#111820;--bgcard2:#161e2a;--border:#1e2d3d;--borderglow:rgba(0,210,255,.3);--cyan:#00d2ff;--green:#00ff88;--orange:#ff6a00;--red:#ff2d55;--yellow:#ffd60a;--t1:#e8f4f8;--t2:#8fa8b8;--tm:#4a6070;--ff:'Orbitron',monospace;--fb:'Rajdhani',sans-serif;--fm:'Share Tech Mono',monospace;--r:8px;--rl:16px;--tr:.25s cubic-bezier(.4,0,.2,1);--gcyan:0 0 20px rgba(0,210,255,.4),0 0 60px rgba(0,210,255,.1);--ggreen:0 0 20px rgba(0,255,136,.4),0 0 60px rgba(0,255,136,.1)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--bg);color:var(--t1);line-height:1.6;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.07) 2px,rgba(0,0,0,.07) 4px);pointer-events:none;z-index:9999}
+a{color:var(--cyan);text-decoration:none;transition:color var(--tr)}a:hover{color:var(--green)}
+img{max-width:100%;display:block}
+#site-header{position:sticky;top:0;z-index:1000;background:rgba(8,11,16,.93);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 1.5rem}
+.header-inner{max-width:100%;display:flex;align-items:center;gap:1rem;height:64px}
+.gameguard-logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;flex-shrink:0}
+.shield-icon{width:34px;height:34px;flex-shrink:0}
+.shield-icon svg{width:100%;height:100%;filter:drop-shadow(0 0 7px rgba(0,210,255,.6))}
+.logo-text{font-family:var(--ff);font-size:1.1rem;font-weight:700;letter-spacing:2px;color:var(--t1);line-height:1}
+.logo-text span{color:var(--cyan)}
+.hd{width:1px;height:36px;background:var(--border);flex-shrink:0}
+.header-uni-logos{display:flex;align-items:center;gap:.6rem}
+.header-uni-logos img{height:38px;width:auto;object-fit:contain}
+.hps{display:flex;flex-direction:column;align-items:center;gap:2px}
+.hps img{height:30px;width:auto;object-fit:contain}
+.hps a{font-family:var(--fm);font-size:.52rem;color:var(--tm);letter-spacing:.5px;transition:color var(--tr)}
+.hps a:hover{color:var(--cyan)}
+.header-nav{display:flex;align-items:center;gap:.2rem;margin-left:auto}
+.nav-link{font-family:var(--ff);font-size:.6rem;font-weight:600;letter-spacing:1.5px;color:var(--t2);text-transform:uppercase;padding:.45rem .8rem;border-radius:var(--r);transition:all var(--tr);position:relative}
+.nav-link::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:0;height:2px;background:var(--cyan);border-radius:2px;transition:width var(--tr)}
+.nav-link:hover,.nav-link.active{color:var(--cyan)}
+.nav-link:hover::after,.nav-link.active::after{width:70%}
+
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:.5rem;margin-left:.5rem;background:none;border:none}
+.hamburger span{display:block;width:22px;height:2px;background:var(--cyan);border-radius:2px;transition:all var(--tr)}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{display:none;flex-direction:column;background:rgba(8,11,16,.98);border-bottom:1px solid var(--border);padding:1rem 1.5rem}
+.mobile-menu.open{display:flex}
+.mobile-menu .nav-link{padding:.7rem 0;border-bottom:1px solid var(--border);font-size:.72rem}
+.btn{display:inline-flex;align-items:center;gap:.45rem;font-family:var(--ff);font-size:.65rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:.75rem 1.5rem;border-radius:var(--r);border:1px solid transparent;cursor:pointer;transition:all var(--tr);text-decoration:none;white-space:nowrap}
+.btn-primary{background:var(--cyan);color:var(--bg);border-color:var(--cyan)}
+.btn-primary:hover{background:transparent;color:var(--cyan);box-shadow:var(--gcyan)}
+.btn-outline{background:transparent;color:var(--cyan);border-color:var(--cyan)}
+.btn-outline:hover{background:rgba(0,210,255,.1);box-shadow:var(--gcyan);color:var(--cyan)}
+.btn-green{background:var(--green);color:var(--bg);border-color:var(--green)}
+.btn-green:hover{background:transparent;color:var(--green);box-shadow:var(--ggreen)}
+.hero{position:relative;padding:7rem 2rem 6rem;text-align:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.35}
+.hero-bg::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 50%,rgba(0,210,255,.07) 0%,transparent 70%)}
+.hero-content{position:relative;z-index:1;max-width:800px;margin:0 auto}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--fm);font-size:.65rem;letter-spacing:2px;color:var(--cyan);border:1px solid rgba(0,210,255,.25);background:rgba(0,210,255,.05);padding:.4rem 1rem;border-radius:20px;margin-bottom:1.5rem}
+.hero-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+.hero h1{font-family:var(--ff);font-size:clamp(2rem,5vw,3.5rem);font-weight:900;letter-spacing:3px;line-height:1.1;margin-bottom:1.25rem;color:var(--t1)}
+.hero h1 .glow{color:var(--cyan);text-shadow:0 0 30px rgba(0,210,255,.5),0 0 60px rgba(0,210,255,.2)}
+.hero p{font-size:1.1rem;color:var(--t2);max-width:600px;margin:0 auto 2rem;line-height:1.8}
+.hero-actions{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
+.stats-strip{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:2.5rem 2rem}
+.stats-grid{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1.5rem;text-align:center}
+.stat-num{font-family:var(--ff);font-size:clamp(1.8rem,4vw,2.8rem);font-weight:900;color:var(--cyan);line-height:1;margin-bottom:.3rem}
+.stat-num.green{color:var(--green)}.stat-num.orange{color:var(--orange)}.stat-num.yellow{color:var(--yellow)}
+.stat-lbl{font-family:var(--fm);font-size:.65rem;letter-spacing:1.5px;color:var(--tm);text-transform:uppercase}
+.section{padding:5rem 2rem}
+.section-inner{max-width:1000px;margin:0 auto}
+.section-label{font-family:var(--fm);font-size:.65rem;letter-spacing:3px;color:var(--cyan);text-transform:uppercase;margin-bottom:.75rem}
+.section-title{font-family:var(--ff);font-size:clamp(1.4rem,3vw,2.2rem);font-weight:800;letter-spacing:1px;color:var(--t1);margin-bottom:1rem;line-height:1.2}
+.section-title span{color:var(--cyan)}
+.section-lead{font-size:1.05rem;color:var(--t2);max-width:640px;line-height:1.9;margin-bottom:2.5rem}
+.mission-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.mission-card{background:var(--bgcard);border:1px solid var(--border);border-radius:var(--rl);padding:2rem;transition:all var(--tr);position:relative;overflow:hidden}
+.mission-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);opacity:0;transition:opacity var(--tr)}
+.mission-card:hover{border-color:var(--borderglow);transform:translateY(-3px)}
+.mission-card:hover::before{opacity:1}
+.mc-icon{font-size:2rem;margin-bottom:1rem}
+.mc-title{font-family:var(--ff);font-size:.75rem;letter-spacing:1px;color:var(--t1);margin-bottom:.6rem}
+.mc-text{font-size:.93rem;color:var(--t2);line-height:1.8}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.5rem;margin-top:2rem}
+.team-card{background:var(--bgcard);border:1px solid var(--border);border-radius:var(--rl);padding:1.75rem 1.5rem;text-align:center;transition:all var(--tr)}
+.team-card:hover{border-color:var(--borderglow);transform:translateY(-4px)}
+.team-avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,rgba(0,210,255,.2),rgba(0,255,136,.1));border:2px solid var(--borderglow);margin:0 auto 1rem;display:flex;align-items:center;justify-content:center;font-size:1.6rem}
+.team-name{font-family:var(--ff);font-size:.72rem;letter-spacing:1px;color:var(--t1);margin-bottom:.3rem}
+.team-role{font-family:var(--fm);font-size:.62rem;color:var(--cyan);margin-bottom:.6rem;letter-spacing:1px}
+.team-desc{font-size:.82rem;color:var(--t2);line-height:1.6}
+.partner-section{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:4rem 2rem}
+.partner-inner{max-width:900px;margin:0 auto}
+.partner-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:2.5rem}
+.partner-box{background:var(--bgcard);border:1px solid var(--border);border-radius:var(--rl);padding:2rem;display:flex;flex-direction:column;align-items:center;gap:1rem;text-align:center}
+.partner-box img{height:52px;width:auto;object-fit:contain}
+.partner-box h3{font-family:var(--ff);font-size:.75rem;letter-spacing:1px;color:var(--t1)}
+.partner-box p{font-size:.87rem;color:var(--t2);line-height:1.7}
+.partner-box a{font-family:var(--fm);font-size:.62rem;color:var(--cyan)}
+.offer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:2rem}
+.offer-card{background:var(--bgcard);border:1px solid var(--border);border-radius:var(--rl);padding:2rem}
+.offer-card h3{font-family:var(--ff);font-size:.78rem;letter-spacing:1px;margin-bottom:.75rem}
+.offer-card p{color:var(--t2);font-size:.9rem;line-height:1.8;margin-bottom:1rem}
+.offer-card ul{color:var(--t2);font-size:.87rem;line-height:1.9;padding-left:1.2rem}
+.offer-card ul li::marker{color:var(--cyan)}
+.faq-list{display:flex;flex-direction:column;gap:.75rem;margin-top:2rem}
+.faq-item{background:var(--bgcard);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.faq-q{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1.25rem;cursor:pointer;gap:1rem;transition:background var(--tr)}
+.faq-q:hover{background:var(--bgcard2)}
+.faq-q span{font-family:var(--fb);font-size:.97rem;font-weight:600;color:var(--t1)}
+.faq-arrow{color:var(--cyan);font-size:1.2rem;transition:transform var(--tr);flex-shrink:0;line-height:1}
+.faq-item.open .faq-arrow{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.faq-item.open .faq-a{max-height:300px}
+.faq-a p{padding:0 1.25rem 1.1rem;font-size:.92rem;color:var(--t2);line-height:1.8}
+.cta-section{padding:6rem 2rem;text-align:center;position:relative;overflow:hidden}
+.cta-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 50%,rgba(0,210,255,.05) 0%,transparent 70%)}
+.cta-inner{position:relative;z-index:1;max-width:600px;margin:0 auto}
+.cta-inner h2{font-family:var(--ff);font-size:clamp(1.5rem,4vw,2.5rem);font-weight:900;letter-spacing:2px;color:var(--t1);margin-bottom:1rem;line-height:1.2}
+.cta-inner h2 span{color:var(--green)}
+.cta-inner p{font-size:1rem;color:var(--t2);margin-bottom:2rem;line-height:1.8}
+.cta-btns{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
+#site-footer{background:var(--bg2);border-top:1px solid var(--border);padding:2.5rem 2rem 1.5rem}
+.footer-inner{display:flex;flex-direction:column;gap:1.5rem}
+.footer-top{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:2rem}
+.footer-brand-mini{display:flex;flex-direction:column;gap:.75rem}
+.footer-logos-mini{display:flex;align-items:center;gap:.75rem}
+.footer-logos-mini img{height:32px;width:auto;opacity:.85}
+.footer-bottom2{border-top:1px solid var(--border);padding-top:1rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.footer-bottom2 p{font-family:var(--fm);font-size:.65rem;color:var(--tm)}
+.footer-col h4{font-family:var(--ff);font-size:.6rem;letter-spacing:2px;color:var(--cyan);text-transform:uppercase;margin-bottom:.75rem}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.4rem}
+.footer-col ul li a{font-size:.88rem;color:var(--t2);transition:color var(--tr)}
+.footer-col ul li a:hover{color:var(--cyan)}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+.rd1{transition-delay:.1s}.rd2{transition-delay:.2s}.rd3{transition-delay:.3s}
+@media(max-width:768px){
+  .header-nav{display:none}
+  .hamburger{display:flex}
+  .header-uni-logos img{height:28px}
+  .hps img{height:22px}
+  .hps a{display:none}
+  .hd{display:none}
+  .mission-grid,.partner-grid,.offer-grid{grid-template-columns:1fr}
+  .section{padding:3.5rem 1.25rem}
+}
+@media(max-width:480px){
+  .header-uni-logos{display:none}
+  .hamburger{margin-left:auto}
+  .hero{padding:5rem 1rem 3.5rem}
+  .team-grid{grid-template-columns:1fr 1fr}
+  .section{padding:2.5rem 1rem}
+  .faq-q span{font-size:.88rem}
+}
+</style>
+</head>
+<body>
+
+<header id="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="gameguard-logo">
+      <div class="shield-icon"><svg viewBox="0 0 40 46" fill="none"><path d="M20 2L4 9V22C4 31.5 11 40.3 20 44C29 40.3 36 31.5 36 22V9L20 2Z" fill="rgba(0,210,255,0.12)" stroke="#00d2ff" stroke-width="1.5"/><path d="M20 8L10 12.5V21C10 27.2 14.5 33 20 35.5C25.5 33 30 27.2 30 21V12.5L20 8Z" fill="rgba(0,210,255,0.18)" stroke="#00d2ff" stroke-width="1"/><path d="M15.5 21.5L18.5 24.5L25 18" stroke="#00ff88" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="logo-text">GAME<span>GUARD</span></div>
+    </a>
+    <div class="hd"></div>
+    <div class="header-uni-logos">
+      <img src="assets/img/logo-vizja.webp" alt="Uniwersytet Vizja"/>
+      <div class="hd" style="height:28px;"></div>
+      <div class="hps"><img src="assets/img/logo-ps.png" alt="Projekty Społeczne"/><a href="https://projektyspoleczne.vizja.pl/" target="_blank" rel="noopener">projektyspoleczne.vizja.pl ↗</a></div>
+    </div>
+    <nav class="header-nav">
+      <a href="index.html" class="nav-link">Strona Główna</a>
+      <a href="kurs.html" class="nav-link">Kurs</a>
+      <a href="ebook.html" class="nav-link">Ebook</a>
+      <a href="o-projekcie.html" class="nav-link active">O Projekcie</a>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<nav class="mobile-menu" id="mobile-menu">
+  <a href="index.html" class="nav-link">Strona Główna</a>
+  <a href="kurs.html" class="nav-link">Kurs</a>
+  <a href="ebook.html" class="nav-link">Ebook</a>
+  <a href="o-projekcie.html" class="nav-link active">O Projekcie</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"><canvas id="hero-canvas"></canvas></div>
+  <div class="hero-content">
+    <div class="hero-badge">Projekt Społeczny · Uniwersytet Vizja</div>
+    <h1>O projekcie<br><span class="glow">GameGuard</span></h1>
+    <p>Bezpłatna platforma edukacyjna, która uczy graczy w każdym wieku, jak chronić się przed cyberzagrożeniami — stworzona przez studenta Uniwersytetu Vizja, dla całej społeczności graczy.</p>
+    <div class="hero-actions">
+      <a href="kurs.html" class="btn btn-primary">🎓 Zacznij kurs</a>
+      <a href="https://projektyspoleczne.vizja.pl/" target="_blank" rel="noopener" class="btn btn-outline">projektyspoleczne.vizja.pl ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stats-grid">
+    <div class="reveal"><div class="stat-num" id="s1">0</div><div class="stat-lbl">Modułów kursu</div></div>
+    <div class="reveal rd1"><div class="stat-num green" id="s2">0</div><div class="stat-lbl">Pytań quizowych</div></div>
+    <div class="reveal rd2"><div class="stat-num orange" id="s3">0</div><div class="stat-lbl">Tematów ebooka</div></div>
+    <div class="reveal rd3"><div class="stat-num yellow">100%</div><div class="stat-lbl">Bezpłatny dostęp</div></div>
+  </div>
+</div>
+
+<!-- MISJA -->
+<section class="section">
+  <div class="section-inner">
+    <div class="reveal"><div class="section-label">Nasza misja</div><h2 class="section-title">Po co powstał <span>GameGuard</span>?</h2><p class="section-lead">Gaming to wielomiliardowa branża, a jej użytkownicy — szczególnie młodzi — są jedną z najczęściej atakowanych grup w internecie. Chcieliśmy to zmienić.</p></div>
+    <div class="mission-grid">
+      <div class="mission-card reveal"><div class="mc-icon">🎯</div><div class="mc-title">Problem, który rozwiązujemy</div><div class="mc-text">Miliony kont gamingowych są przejmowane każdego roku. Większość ofiar to młodzi gracze, którzy nigdy nie zostali nauczeni podstaw cyberbezpieczeństwa — ani w szkole, ani w domu. GameGuard wypełnia tę lukę.</div></div>
+      <div class="mission-card reveal rd1"><div class="mc-icon">🛡️</div><div class="mc-title">Nasze podejście</div><div class="mc-text">Nie robimy kolejnego nudnego szkolenia z IT. Tłumaczymy cyberbezpieczeństwo przez pryzmat gier — scenariusze z CS2, Fortnite, Discord i Roblox, które gracz rozumie i z którymi się identyfikuje.</div></div>
+      <div class="mission-card reveal rd2"><div class="mc-icon">🎓</div><div class="mc-title">Dla kogo?</div><div class="mc-text">Platforma skierowana jest do graczy w każdym wieku — od nastolatków po dorosłych. Materiał jest podzielony na poziomy: od absolutnych podstaw po zaawansowane techniki ochrony konta.</div></div>
+      <div class="mission-card reveal rd3"><div class="mc-icon">❤️</div><div class="mc-title">Całkowicie bezpłatny</div><div class="mc-text">GameGuard jest i zawsze pozostanie bezpłatny. Brak płatnych treści, brak reklam, brak zbierania danych. To projekt społeczny — robimy to, bo chcemy, żeby internet był bezpieczniejszy.</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CO OFERUJEMY -->
+<section class="section" style="background:var(--bg2)">
+  <div class="section-inner">
+    <div class="reveal"><div class="section-label">Zawartość platformy</div><h2 class="section-title">Co znajdziesz na <span>GameGuard</span>?</h2></div>
+    <div class="offer-grid">
+      <div class="offer-card reveal" style="border-top:2px solid var(--cyan)">
+        <div style="font-size:2rem;margin-bottom:.75rem">📚</div>
+        <h3 style="color:var(--cyan)">KURS ONLINE — 18 MODUŁÓW</h3>
+        <p>Pełny kurs cyberbezpieczeństwa podzielony na 6 rozdziałów. Każdy moduł kończy się quizem. Postęp zapisywany automatycznie w przeglądarce.</p>
+        <ul>
+          <li>Hasła i uwierzytelnianie 2FA</li>
+          <li>Phishing i fałszywe giveaway'e</li>
+          <li>Malware, cheaty i keyloggery</li>
+          <li>Bezpieczeństwo płatności i kont</li>
+          <li>Cyberprzemoc i inżynieria społeczna</li>
+          <li>Twój osobisty plan bezpieczeństwa</li>
+        </ul>
+      </div>
+      <div class="offer-card reveal rd1" style="border-top:2px solid var(--green)">
+        <div style="font-size:2rem;margin-bottom:.75rem">📖</div>
+        <h3 style="color:var(--green)">EBOOK — ZAAWANSOWANE TEMATY</h3>
+        <p>Pogłębiony materiał dla tych, którzy chcą wiedzieć więcej. Techniczne aspekty każdego zagadnienia z kursu — dla ciekawskich i zaawansowanych.</p>
+        <ul>
+          <li>Analiza nagłówków e-mail (SPF/DKIM)</li>
+          <li>Jak działają keyloggery i RAT-y</li>
+          <li>Techniczne metody 2FA (TOTP/FIDO2)</li>
+          <li>OSINT i ślad cyfrowy gracza</li>
+          <li>Odzyskiwanie kont krok po kroku</li>
+        </ul>
+      </div>
+      <div class="offer-card reveal rd2" style="border-top:2px solid var(--orange)">
+        <div style="font-size:2rem;margin-bottom:.75rem">📊</div>
+        <h3 style="color:var(--orange)">ANKIETY BADAWCZE</h3>
+        <p>Projekt ma charakter badawczy — zbieramy anonimowe dane o poziomie świadomości bezpieczeństwa w społeczności graczy przed i po kursie.</p>
+        <ul>
+          <li>Ankieta wstępna (przed kursem)</li>
+          <li>Ankieta końcowa (po kursie)</li>
+          <li>Analiza skuteczności edukacji</li>
+          <li>Wyniki opublikowane po projekcie</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PARTNERZY -->
+<section class="partner-section">
+  <div class="partner-inner">
+    <div class="reveal" style="text-align:center"><div class="section-label" style="justify-content:center;display:flex">Realizowane przy wsparciu</div><h2 class="section-title" style="text-align:center">Nasi <span>partnerzy</span></h2></div>
+    <div class="partner-grid">
+      <div class="partner-box reveal">
+        <img src="assets/img/logo-vizja.webp" alt="Uniwersytet Vizja"/>
+        <h3>Uniwersytet Vizja</h3>
+        <p>Uczelnia wspierająca inicjatywy studenckie w obszarze nowych technologii i edukacji cyfrowej. GameGuard powstał w ramach programu aktywności studenckiej.</p>
+        <a href="https://vizja.pl/" target="_blank" rel="noopener">vizja.pl ↗</a>
+      </div>
+      <div class="partner-box reveal rd1">
+        <img src="assets/img/logo-ps.png" alt="Projekty Społeczne"/>
+        <h3>Projekty Społeczne Vizja</h3>
+        <p>Program uczelni dedykowany inicjatywom o charakterze społecznym. GameGuard realizowany jest pod patronatem tego programu.</p>
+        <a href="https://projektyspoleczne.vizja.pl/" target="_blank" rel="noopener">projektyspoleczne.vizja.pl ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FAQ -->
+<section class="section">
+  <div class="section-inner">
+    <div class="reveal"><div class="section-label">Najczęstsze pytania</div><h2 class="section-title">FAQ — <span>masz pytania?</span></h2></div>
+    <div class="faq-list reveal">
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>Czy kurs jest naprawdę bezpłatny?</span><span class="faq-arrow">+</span></div><div class="faq-a"><p>Tak, w 100%. GameGuard to projekt społeczny studenta Uniwersytetu Vizja. Nie ma żadnych płatnych treści, subskrypcji ani ukrytych opłat. Dostęp do całego kursu, ebooka i materiałów jest i zawsze będzie darmowy.</p></div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>Do kogo skierowany jest kurs?</span><span class="faq-arrow">+</span></div><div class="faq-a"><p>Kurs skierowany jest do graczy w każdym wieku — szczególnie osób między 10 a 25 rokiem życia. Materiał jest napisany przystępnie, bez skomplikowanego żargonu technicznego, więc poradzą sobie z nim osoby bez wiedzy z IT.</p></div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>Czy po ukończeniu kursu dostanę certyfikat?</span><span class="faq-arrow">+</span></div><div class="faq-a"><p>Aktualnie nie wystawiamy formalnych certyfikatów. Platforma śledzi Twój postęp (ukończone moduły i wyniki quizów) lokalnie w przeglądarce. W przyszłości planujemy dodać możliwość wygenerowania zaświadczenia o ukończeniu kursu.</p></div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>Skąd wiedzieć, że informacje są rzetelne?</span><span class="faq-arrow">+</span></div><div class="faq-a"><p>Treści kursu zostały opracowane na podstawie sprawdzonych źródeł: NIST, CERT Polska, Microsoft Security. Wszystkie fakty i statystyki są weryfikowane przed publikacją.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <h2>Gotowy, żeby grać <span>bezpieczniej?</span></h2>
+    <p>Dowiedz się, jak chronić swoje konto, przedmioty i dane w grach. Kurs zajmie Ci kilka godzin — i może uchronić Cię przed utratą wszystkiego, na co pracowałeś.</p>
+    <div class="cta-btns">
+      <a href="kurs.html" class="btn btn-green">🎓 Zacznij kurs za darmo</a>
+      <a href="ebook.html" class="btn btn-outline">📖 Przejdź do ebooka</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand-mini">
+        <a href="index.html" style="display:flex;align-items:center;gap:.6rem;text-decoration:none"><svg width="28" height="32" viewBox="0 0 40 46" fill="none"><path d="M20 2L4 9V22C4 31.5 11 40.3 20 44C29 40.3 36 31.5 36 22V9L20 2Z" fill="rgba(0,210,255,0.12)" stroke="#00d2ff" stroke-width="1.5"/><path d="M15.5 21.5L18.5 24.5L25 18" stroke="#00ff88" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="font-family:var(--ff);font-size:.95rem;font-weight:700;letter-spacing:2px;color:var(--t1)">GAME<span style="color:var(--cyan)">GUARD</span></span></a>
+        <div class="footer-logos-mini"><img src="assets/img/logo-vizja.webp" alt="Uniwersytet Vizja"/><img src="assets/img/logo-ps.png" alt="Projekty Społeczne"/></div>
+        <a href="https://projektyspoleczne.vizja.pl/" target="_blank" rel="noopener" style="font-family:var(--fm);font-size:.62rem;color:var(--cyan)">projektyspoleczne.vizja.pl ↗</a>
+      </div>
+      <div class="footer-col"><h4>Nawigacja</h4><ul><li><a href="index.html">Strona Główna</a></li><li><a href="kurs.html">Kurs</a></li><li><a href="ebook.html">Ebook</a></li><li><a href="o-projekcie.html">O Projekcie</a></li></ul></div>
+    </div>
+    <div class="footer-bottom2"><p>© 2025 GameGuard · Projekt Społeczny Studentów Uniwersytetu Vizja</p><p><a href="https://projektyspoleczne.vizja.pl/" target="_blank" rel="noopener">projektyspoleczne.vizja.pl</a></p></div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('hamburger').addEventListener('click',function(){this.classList.toggle('open');document.getElementById('mobile-menu').classList.toggle('open');});
+
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('visible');obs.unobserve(x.target);}});},{threshold:0.07});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+function animCount(el,target){let v=0;const inc=target/80;const t=setInterval(()=>{v=Math.min(v+inc,target);el.textContent=Math.floor(v);if(v>=target)clearInterval(t);},20);}
+const sObs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){animCount(document.getElementById('s1'),18);animCount(document.getElementById('s2'),90);animCount(document.getElementById('s3'),18);sObs.disconnect();}});},{threshold:0.3});
+sObs.observe(document.querySelector('.stats-strip'));
+function toggleFaq(btn){const item=btn.parentElement;const open=item.classList.contains('open');document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));if(!open)item.classList.add('open');}
+(function(){
+  const c=document.getElementById('hero-canvas'),ctx=c.getContext('2d');
+  let W,H;const pts=[];
+  function resize(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight;}
+  resize();window.addEventListener('resize',resize);
+  for(let i=0;i<55;i++)pts.push({x:Math.random()*1800,y:Math.random()*500,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.5+.5,g:Math.random()>.5});
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=p.g?'rgba(0,255,136,.7)':'rgba(0,210,255,.7)';ctx.fill();});
+    for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<110){ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);ctx.strokeStyle='rgba(0,210,255,'+(1-d/110)*.12+')';ctx.lineWidth=.5;ctx.stroke();}}
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
+</body>
+</html>

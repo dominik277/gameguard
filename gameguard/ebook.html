@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="GameGuard Ebook — zaawansowany przewodnik cyberbezpieczeństwa dla graczy. Techniczna głębia, narzędzia, analizy."/>
+<title>GameGuard — Ebook Cyberbezpieczeństwa</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>"/>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#080b10;--bg2:#0d1117;--bgcard:#111820;--bgcard2:#161e2a;
+  --border:#1e2d3d;--borderglow:rgba(0,210,255,.3);
+  --cyan:#00d2ff;--green:#00ff88;--orange:#ff6a00;--red:#ff2d55;--yellow:#ffd60a;--purple:#a855f7;
+  --t1:#e8f4f8;--t2:#8fa8b8;--tm:#4a6070;
+  --ff:'Orbitron',monospace;--fb:'Rajdhani',sans-serif;--fm:'Share Tech Mono',monospace;
+  --r:8px;--rl:16px;--tr:.25s cubic-bezier(.4,0,.2,1);
+  --gcyan:0 0 20px rgba(0,210,255,.4),0 0 60px rgba(0,210,255,.1);
+  --ggreen:0 0 20px rgba(0,255,136,.4),0 0 60px rgba(0,255,136,.1);
+  --sidebar:290px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--bg);color:var(--t1);line-height:1.6;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.07) 2px,rgba(0,0,0,.07) 4px);pointer-events:none;z-index:9999}
+a{color:var(--cyan);text-decoration:none;transition:color var(--tr)}
+a:hover{color:var(--green)}
+img{max-width:100%;display:block}
+
+/* ── Header ── */
+#site-header{position:sticky;top:0;z-index:1000;background:rgba(8,11,16,.93);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 1.5rem}
+.header-inner{max-width:100%;display:flex;align-items:center;gap:1rem;height:64px}
+.gameguard-logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;flex-shrink:0}
+.shield-icon{width:34px;height:34px;flex-shrink:0}
+.shield-icon svg{width:100%;height:100%;filter:drop-shadow(0 0 7px rgba(0,210,255,.6))}
+.logo-text{font-family:var(--ff);font-size:1.1rem;font-weight:700;letter-spacing:2px;color:var(--t1);line-height:1}
+.logo-text span{color:var(--cyan)}
+.hd{width:1px;height:36px;background:var(--border);flex-shrink:0}
+.header-uni-logos{display:flex;align-items:center;gap:.6rem}
+.header-uni-logos img{height:38px;width:auto;object-fit:contain}
+.hps{display:flex;flex-direction:column;align-items:center;gap:2px}
+.hps img{height:30px;width:auto;object-fit:contain}
+.hps a{font-family:var(--fm);font-size:.52rem;color:var(--tm);letter-spacing:.5px;transition:color var(--tr)}
+.hps a:hover{color:var(--cyan)}
+.header-nav{display:flex;align-items:center;gap:.2rem;margin-left:auto}
+.nav-link{font-family:var(--ff);font-size:.6rem;font-weight:600;letter-spacing:1.5px;color:var(--t2);text-transform:uppercase;padding:.45rem .8rem;border-radius:var(--r);transition:all var(--tr);position:relative}
+.nav-link::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:0;height:2px;background:var(--cyan);border-radius:2px;transition:width var(--tr)}
+.nav-link:hover,.nav-link.active{color:var(--cyan)}
+.nav-link:hover::after,.nav-link.active::after{width:70%}
+
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:.5rem;margin-left:.5rem;background:none;border:none}
+.hamburger span{display:block;width:22px;height:2px;background:var(--cyan);border-radius:2px;transition:all var(--tr)}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{display:none;flex-direction:column;background:rgba(8,11,16,.98);border-bottom:1px solid var(--border);padding:1rem 1.5rem}
+.mobile-menu.open{display:flex}
+.mobile-menu .nav-link{padding:.7rem 0;border-bottom:1px solid var(--border);font-size:.72rem}
+
+/* ── Layout ── */
+.ebook-layout{display:flex;min-height:calc(100vh - 64px)}
+
+/* ── Sidebar ── */
+.sidebar{width:var(--sidebar);flex-shrink:0;background:var(--bg2);border-right:1px solid var(--border);position:sticky;top:64px;height:calc(100vh - 64px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+.sidebar::-webkit-scrollbar{width:4px}
+.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+.sidebar-header{padding:1.25rem 1.25rem .75rem;border-bottom:1px solid var(--border)}
+.sidebar-header h3{font-family:var(--ff);font-size:.65rem;letter-spacing:2px;color:var(--purple);text-transform:uppercase;margin-bottom:.5rem}
+.progress-bar-wrap{height:4px;background:var(--border);border-radius:2px;overflow:hidden}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--purple),var(--cyan));border-radius:2px;transition:width .6s ease;width:0%}
+.progress-label{font-family:var(--fm);font-size:.58rem;color:var(--tm);margin-top:.4rem}
+.sidebar-nav{padding:.75rem 0}
+.sidebar-chapter{padding:.5rem 1.25rem .25rem;font-family:var(--fm);font-size:.55rem;color:var(--tm);letter-spacing:2px;text-transform:uppercase;margin-top:.5rem}
+.sidebar-item{display:flex;align-items:center;gap:.6rem;padding:.55rem 1.25rem;cursor:pointer;transition:all var(--tr);border-left:2px solid transparent;text-decoration:none;color:var(--t2)}
+.sidebar-item:hover{background:rgba(168,85,247,.05);border-left-color:rgba(168,85,247,.3);color:var(--t1)}
+.sidebar-item.active{background:rgba(168,85,247,.08);border-left-color:var(--purple);color:var(--purple)}
+.sidebar-item.done{color:var(--green)}
+.sidebar-item.done .snum{background:rgba(0,255,136,.15);color:var(--green);border-color:rgba(0,255,136,.4)}
+.sidebar-item.active .snum{background:rgba(168,85,247,.15);color:var(--purple);border-color:var(--purple)}
+.snum{font-family:var(--ff);font-size:.55rem;font-weight:700;width:24px;height:24px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--tm);transition:all var(--tr)}
+.scheck{display:none;color:var(--green);font-size:.7rem}
+.sidebar-item.done .scheck{display:inline}
+.sidebar-item.done .snum{display:none}
+.sname{font-family:var(--fb);font-size:.82rem;font-weight:500;line-height:1.3}
+
+/* ── Main ── */
+.ebook-main{flex:1;min-width:0;padding:3rem 3.5rem 6rem}
+.ebook-top-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:2.5rem;flex-wrap:wrap;gap:1rem}
+.ebook-top-bar h1{font-family:var(--ff);font-size:clamp(1.1rem,2.5vw,1.7rem);font-weight:800;letter-spacing:2px;color:var(--t1)}
+.ebook-top-bar h1 span{color:var(--purple)}
+.reading-time{display:flex;align-items:center;gap:.4rem;font-family:var(--fm);font-size:.6rem;color:var(--tm);background:var(--bgcard);border:1px solid var(--border);border-radius:20px;padding:.3rem .8rem}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:.45rem;font-family:var(--ff);font-size:.65rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:.75rem 1.5rem;border-radius:var(--r);border:1px solid transparent;cursor:pointer;transition:all var(--tr);text-decoration:none;white-space:nowrap}
+.btn-primary{background:var(--cyan);color:var(--bg);border-color:var(--cyan)}
+.btn-primary:hover{background:transparent;color:var(--cyan);box-shadow:var(--gcyan)}
+.btn-outline{background:transparent;color:var(--cyan);border-color:var(--cyan)}
+.btn-outline:hover{background:rgba(0,210,255,.1);box-shadow:var(--gcyan);color:var(--cyan)}
+.btn-purple{background:var(--purple);color:#fff;border-color:var(--purple)}
+.btn-purple:hover{background:transparent;color:var(--purple);box-shadow:0 0 20px rgba(168,85,247,.4)}
+.btn-green{background:var(--green);color:var(--bg);border-color:var(--green)}
+.btn-green:hover{background:transparent;color:var(--green);box-shadow:var(--ggreen)}
+.btn-sm{padding:.5rem 1rem;font-size:.58rem}
+
+/* ── Chapter ── */
+.chapter{display:none;animation:fadeUp .4s ease both;max-width:860px}
+.chapter.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.chapter-header{margin-bottom:2.5rem;padding-bottom:1.75rem;border-bottom:1px solid var(--border)}
+.chapter-badge{display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem;flex-wrap:wrap}
+.cbadge-num{font-family:var(--fm);font-size:.65rem;color:var(--tm)}
+.tag{display:inline-flex;align-items:center;gap:.3rem;font-family:var(--fm);font-size:.6rem;letter-spacing:1px;padding:.18rem .6rem;border-radius:20px;border:1px solid;text-transform:uppercase}
+.tc{color:var(--cyan);border-color:rgba(0,210,255,.3);background:rgba(0,210,255,.06)}
+.tg{color:var(--green);border-color:rgba(0,255,136,.3);background:rgba(0,255,136,.06)}
+.to{color:var(--orange);border-color:rgba(255,106,0,.3);background:rgba(255,106,0,.06)}
+.tr2{color:var(--red);border-color:rgba(255,45,85,.3);background:rgba(255,45,85,.06)}
+.tp{color:var(--purple);border-color:rgba(168,85,247,.3);background:rgba(168,85,247,.06)}
+.chapter-title{font-family:var(--ff);font-size:clamp(1.3rem,3vw,2.1rem);font-weight:800;letter-spacing:1px;color:var(--t1);margin-bottom:.6rem;line-height:1.2}
+.chapter-title .accent{color:var(--purple)}
+.chapter-meta{display:flex;gap:1.5rem;flex-wrap:wrap}
+.cmeta{display:flex;align-items:center;gap:.35rem;font-family:var(--fm);font-size:.62rem;color:var(--tm)}
+
+/* ── Content blocks ── */
+.content-block{margin-bottom:2.5rem}
+.content-block h3{font-family:var(--ff);font-size:.82rem;font-weight:700;letter-spacing:1px;color:var(--purple);margin-bottom:.9rem;padding-bottom:.45rem;border-bottom:1px solid rgba(168,85,247,.15)}
+.content-block h4{font-family:var(--ff);font-size:.72rem;font-weight:600;letter-spacing:.5px;color:var(--cyan);margin:1.25rem 0 .5rem}
+.content-block p{color:var(--t2);font-size:.98rem;line-height:1.9;margin-bottom:.9rem}
+.content-block p strong{color:var(--t1);font-weight:600}
+.content-block ul,.content-block ol{padding-left:1.5rem;color:var(--t2);font-size:.95rem;line-height:1.9;margin-bottom:.9rem}
+.content-block li{margin-bottom:.4rem}
+.content-block ul li::marker{color:var(--purple)}
+.content-block ol li::marker{color:var(--purple);font-family:var(--fm)}
+.content-block table{width:100%;border-collapse:collapse;margin:1.25rem 0;font-size:.88rem}
+.content-block th{background:rgba(168,85,247,.1);color:var(--t1);font-family:var(--ff);font-size:.6rem;letter-spacing:1px;padding:.65rem 1rem;text-align:left;border:1px solid var(--border)}
+.content-block td{padding:.6rem 1rem;border:1px solid var(--border);color:var(--t2);line-height:1.6}
+.content-block tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+
+/* Code block */
+.code-block{background:#060a0f;border:1px solid var(--border);border-left:3px solid var(--purple);border-radius:0 var(--r) var(--r) 0;padding:1.25rem 1.5rem;margin:1.25rem 0;overflow-x:auto;position:relative}
+.code-block::before{content:attr(data-lang);position:absolute;top:.5rem;right:.75rem;font-family:var(--fm);font-size:.5rem;letter-spacing:2px;color:var(--tm);text-transform:uppercase}
+.code-block code{font-family:var(--fm);font-size:.83rem;color:#c9d1d9;line-height:1.8;white-space:pre}
+.code-block code .kw{color:var(--purple)}
+.code-block code .str{color:var(--green)}
+.code-block code .cm{color:var(--tm)}
+.code-block code .num{color:var(--orange)}
+.code-block code .fn{color:var(--cyan)}
+
+/* Info boxes */
+.infobox{background:rgba(0,210,255,.05);border:1px solid rgba(0,210,255,.2);border-left:3px solid var(--cyan);border-radius:0 var(--r) var(--r) 0;padding:1.1rem 1.35rem;margin:1.25rem 0}
+.infobox.warn{background:rgba(255,106,0,.05);border-color:rgba(255,106,0,.2);border-left-color:var(--orange)}
+.infobox.danger{background:rgba(255,45,85,.05);border-color:rgba(255,45,85,.2);border-left-color:var(--red)}
+.infobox.success{background:rgba(0,255,136,.05);border-color:rgba(0,255,136,.2);border-left-color:var(--green)}
+.infobox.tech{background:rgba(168,85,247,.05);border-color:rgba(168,85,247,.2);border-left-color:var(--purple)}
+.infobox-title{font-family:var(--ff);font-size:.63rem;letter-spacing:1px;color:var(--cyan);margin-bottom:.5rem;display:flex;align-items:center;gap:.4rem}
+.infobox.warn .infobox-title{color:var(--orange)}
+.infobox.danger .infobox-title{color:var(--red)}
+.infobox.success .infobox-title{color:var(--green)}
+.infobox.tech .infobox-title{color:var(--purple)}
+.infobox p{color:var(--t2);font-size:.92rem;line-height:1.75;margin:0}
+.infobox p+p{margin-top:.5rem}
+
+/* Cards */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1rem;margin:1.25rem 0}
+.card-grid-2{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.mini-card{background:var(--bgcard);border:1px solid var(--border);border-radius:var(--rl);padding:1.25rem;transition:all var(--tr)}
+.mini-card:hover{border-color:rgba(168,85,247,.3);transform:translateY(-2px)}
+.mini-card .mc-icon{font-size:1.5rem;margin-bottom:.6rem}
+.mini-card h4{font-family:var(--ff);font-size:.68rem;letter-spacing:.5px;color:var(--t1);margin-bottom:.4rem}
+.mini-card p{font-size:.83rem;color:var(--t2);line-height:1.6}
+
+/* Steps */
+.steps-list{display:flex;flex-direction:column;gap:.85rem;margin:1rem 0}
+.step-row{display:flex;align-items:flex-start;gap:.9rem}
+.step-circle{width:32px;height:32px;border-radius:50%;background:rgba(168,85,247,.1);border:1.5px solid var(--purple);color:var(--purple);font-family:var(--ff);font-size:.62rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.step-row p{color:var(--t2);font-size:.93rem;line-height:1.75;margin:0}
+.step-row p strong{color:var(--t1)}
+
+/* Example box */
+.example-box{background:var(--bgcard);border:1px solid var(--border);border-radius:var(--rl);padding:1.35rem 1.6rem;margin:1.25rem 0;position:relative;overflow:hidden}
+.example-box::before{content:'PRZYPADEK RZECZYWISTY';position:absolute;top:.6rem;right:.75rem;font-family:var(--fm);font-size:.48rem;letter-spacing:2px;color:var(--tm)}
+.example-box .ex-label{font-family:var(--fm);font-size:.6rem;color:var(--orange);margin-bottom:.5rem}
+.example-box p{color:var(--t2);font-size:.9rem;line-height:1.75;margin:0}
+.example-box p+p{margin-top:.5rem}
+.example-box p strong{color:var(--t1)}
+
+/* Deep dive box */
+.deep-dive{background:rgba(168,85,247,.04);border:1px solid rgba(168,85,247,.15);border-radius:var(--rl);padding:1.5rem 1.75rem;margin:1.75rem 0}
+.deep-dive-title{display:flex;align-items:center;gap:.5rem;font-family:var(--ff);font-size:.68rem;letter-spacing:1px;color:var(--purple);margin-bottom:1rem;padding-bottom:.6rem;border-bottom:1px solid rgba(168,85,247,.15)}
+.deep-dive p{color:var(--t2);font-size:.92rem;line-height:1.8;margin-bottom:.75rem}
+.deep-dive p:last-child{margin-bottom:0}
+.deep-dive p strong{color:var(--t1)}
+
+/* Tool box */
+.tool-list{display:flex;flex-direction:column;gap:.6rem;margin:1rem 0}
+.tool-item{display:flex;align-items:center;gap:1rem;background:var(--bgcard);border:1px solid var(--border);border-radius:var(--r);padding:.75rem 1rem;transition:border-color var(--tr)}
+.tool-item:hover{border-color:rgba(168,85,247,.3)}
+.tool-name{font-family:var(--ff);font-size:.62rem;letter-spacing:.5px;color:var(--t1);min-width:120px}
+.tool-badge{font-family:var(--fm);font-size:.55rem;padding:.15rem .5rem;border-radius:10px;border:1px solid}
+.tb-free{color:var(--green);border-color:rgba(0,255,136,.3);background:rgba(0,255,136,.06)}
+.tb-paid{color:var(--orange);border-color:rgba(255,106,0,.3);background:rgba(255,106,0,.06)}
+.tb-os{color:var(--cyan);border-color:rgba(0,210,255,.3);background:rgba(0,210,255,.06)}
+.tool-desc{font-size:.85rem;color:var(--t2)}
+
+/* Chapter nav */
+.chapter-nav{display:flex;justify-content:space-between;align-items:center;margin-top:3.5rem;padding-top:2rem;border-top:1px solid var(--border);flex-wrap:wrap;gap:1rem}
+
+/* Sidebar toggle (mobile) */
+.sidebar-toggle{display:none;align-items:center;gap:.5rem;font-family:var(--ff);font-size:.6rem;letter-spacing:1.5px;color:var(--purple);background:rgba(168,85,247,.08);border:1px solid rgba(168,85,247,.25);padding:.45rem .9rem;border-radius:var(--r);cursor:pointer;margin-bottom:1.5rem}
+.sidebar-overlay{display:none;position:fixed;inset:0;top:64px;background:rgba(0,0,0,.6);z-index:899}
+.sidebar-overlay.open{display:block}
+
+/* Footer */
+#site-footer{background:var(--bg2);border-top:1px solid var(--border);padding:2.5rem 2rem 1.5rem}
+.footer-inner{max-width:100%;display:flex;flex-direction:column;gap:1.5rem}
+.footer-top{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:2rem}
+.footer-brand-mini{display:flex;flex-direction:column;gap:.75rem}
+.footer-logos-mini{display:flex;align-items:center;gap:.75rem}
+.footer-logos-mini img{height:32px;width:auto;opacity:.85}
+.footer-bottom2{border-top:1px solid var(--border);padding-top:1rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.footer-bottom2 p{font-family:var(--fm);font-size:.65rem;color:var(--tm)}
+.footer-col h4{font-family:var(--ff);font-size:.6rem;letter-spacing:2px;color:var(--cyan);text-transform:uppercase;margin-bottom:.75rem}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.4rem}
+.footer-col ul li a{font-size:.88rem;color:var(--t2);transition:color var(--tr)}
+.footer-col ul li a:hover{color:var(--cyan)}
+
+/* Responsive */
+@media(max-width:1100px){.ebook-main{padding:2rem 2rem 5rem}:root{--sidebar:250px}}
+@media(max-width:768px){
+  .header-nav{display:none}
+  .hamburger{display:flex}
+  .hd{display:none}
+  .header-uni-logos img{height:28px}
+  .hps img{height:22px}
+  .hps a{display:none}
+  .sidebar{position:fixed;left:-100%;top:64px;z-index:900;height:calc(100vh - 64px);transition:left var(--tr);box-shadow:4px 0 20px rgba(0,0,0,.5)}
+  .sidebar.open{left:0}
+  .sidebar-toggle{display:flex !important}
+  .ebook-main{padding:1.5rem 1.25rem 4rem}
+}
+@media(max-width:480px){
+  .header-uni-logos{display:none}
+  .hamburger{margin-left:auto}
+  .chapter-title{font-size:1.25rem}
+  .card-grid{grid-template-columns:1fr}
+  .ebook-main{padding:1.25rem 1rem 3rem}
+  .code-block{padding:.9rem 1rem}
+  .code-block code{font-size:.78rem}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="gameguard-logo">
+      <div class="shield-icon"><svg viewBox="0 0 40 46" fill="none"><path d="M20 2L4 9V22C4 31.5 11 40.3 20 44C29 40.3 36 31.5 36 22V9L20 2Z" fill="rgba(0,210,255,0.12)" stroke="#00d2ff" stroke-width="1.5"/><path d="M20 8L10 12.5V21C10 27.2 14.5 33 20 35.5C25.5 33 30 27.2 30 21V12.5L20 8Z" fill="rgba(0,210,255,0.18)" stroke="#00d2ff" stroke-width="1"/><path d="M15.5 21.5L18.5 24.5L25 18" stroke="#00ff88" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="logo-text">GAME<span>GUARD</span></div>
+    </a>
+    <div class="hd"></div>
+    <div class="header-uni-logos">
+      <img src="assets/img/logo-vizja.webp" alt="Uniwersytet Vizja"/>
+      <div class="hd" style="height:28px;"></div>
+      <div class="hps">
+        <img src="assets/img/logo-ps.png" alt="Projekty Społeczne"/>
+        <a href="https://projektyspoleczne.vizja.pl/" target="_blank" rel="noopener">projektyspoleczne.vizja.pl ↗</a>
+      </div>
+    </div>
+    <nav class="header-nav">
+      <a href="index.html" class="nav-link">Strona Główna</a>
+      <a href="kurs.html" class="nav-link">Kurs</a>
+      <a href="ebook.html" class="nav-link active">Ebook</a>
+      <a href="o-projekcie.html" class="nav-link">O Projekcie</a>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<nav class="mobile-menu" id="mobile-menu">
+  <a href="index.html" class="nav-link">Strona Główna</a>
+  <a href="kurs.html" class="nav-link">Kurs</a>
+  <a href="ebook.html" class="nav-link active">Ebook</a>
+  <a href="o-projekcie.html" class="nav-link">O Projekcie</a>
+</nav>
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+<!-- LAYOUT -->
+<div class="ebook-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <h3>📖 Ebook — Zaawansowany</h3>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progress-fill"></div></div>
+      <div class="progress-label" id="progress-label">0 / 18 przeczytanych</div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-chapter">Część I — Zagrożenia</div>
+      <a class="sidebar-item active" data-ch="1"  href="#" onclick="showCh(1);return false"><span class="snum">1</span><span class="scheck">✓</span><span class="sname">Ekosystem zagrożeń dla graczy</span></a>
+      <a class="sidebar-item" data-ch="2"  href="#" onclick="showCh(2);return false"><span class="snum">2</span><span class="scheck">✓</span><span class="sname">Entropia haseł i kryptografia</span></a>
+      <a class="sidebar-item" data-ch="3"  href="#" onclick="showCh(3);return false"><span class="snum">3</span><span class="scheck">✓</span><span class="sname">2FA — technikalia i FIDO2</span></a>
+      <div class="sidebar-chapter">Część II — Ataki w praktyce</div>
+      <a class="sidebar-item" data-ch="4"  href="#" onclick="showCh(4);return false"><span class="snum">4</span><span class="scheck">✓</span><span class="sname">Anatomia ataku phishingowego</span></a>
+      <a class="sidebar-item" data-ch="5"  href="#" onclick="showCh(5);return false"><span class="snum">5</span><span class="scheck">✓</span><span class="sname">Giveaway scam — mechanizmy</span></a>
+      <a class="sidebar-item" data-ch="6"  href="#" onclick="showCh(6);return false"><span class="snum">6</span><span class="scheck">✓</span><span class="sname">Skin trading — ryzyko i OSINT</span></a>
+      <div class="sidebar-chapter">Część III — Złośliwe oprogramowanie</div>
+      <a class="sidebar-item" data-ch="7"  href="#" onclick="showCh(7);return false"><span class="snum">7</span><span class="scheck">✓</span><span class="sname">Malware — analiza techniczna</span></a>
+      <a class="sidebar-item" data-ch="8"  href="#" onclick="showCh(8);return false"><span class="snum">8</span><span class="scheck">✓</span><span class="sname">Cheaty, mody i supply chain</span></a>
+      <a class="sidebar-item" data-ch="9"  href="#" onclick="showCh(9);return false"><span class="snum">9</span><span class="scheck">✓</span><span class="sname">Bezpieczeństwo przeglądarki</span></a>
+      <div class="sidebar-chapter">Część IV — Finanse i konta</div>
+      <a class="sidebar-item" data-ch="10" href="#" onclick="showCh(10);return false"><span class="snum">10</span><span class="scheck">✓</span><span class="sname">Płatności — CVV, 3DS, tokenizacja</span></a>
+      <a class="sidebar-item" data-ch="11" href="#" onclick="showCh(11);return false"><span class="snum">11</span><span class="scheck">✓</span><span class="sname">Hardening konta gracza</span></a>
+      <a class="sidebar-item" data-ch="12" href="#" onclick="showCh(12);return false"><span class="snum">12</span><span class="scheck">✓</span><span class="sname">OSINT i ochrona prywatności</span></a>
+      <div class="sidebar-chapter">Część V — Bezpieczeństwo online</div>
+      <a class="sidebar-item" data-ch="13" href="#" onclick="showCh(13);return false"><span class="snum">13</span><span class="scheck">✓</span><span class="sname">Fałszywe sklepy — analiza URL</span></a>
+      <a class="sidebar-item" data-ch="14" href="#" onclick="showCh(14);return false"><span class="snum">14</span><span class="scheck">✓</span><span class="sname">Komunikacja — szyfrowanie E2E</span></a>
+      <a class="sidebar-item" data-ch="15" href="#" onclick="showCh(15);return false"><span class="snum">15</span><span class="scheck">✓</span><span class="sname">Cyberprzemoc — aspekty prawne</span></a>
+      <div class="sidebar-chapter">Część VI — Zaawansowane</div>
+      <a class="sidebar-item" data-ch="16" href="#" onclick="showCh(16);return false"><span class="snum">16</span><span class="scheck">✓</span><span class="sname">Social engineering — psychologia</span></a>
+      <a class="sidebar-item" data-ch="17" href="#" onclick="showCh(17);return false"><span class="snum">17</span><span class="scheck">✓</span><span class="sname">Incident response i forensics</span></a>
+      <a class="sidebar-item" data-ch="18" href="#" onclick="showCh(18);return false"><span class="snum">18</span><span class="scheck">✓</span><span class="sname">Security hardening — checklista</span></a>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="ebook-main" id="ebook-main">
+    <div class="ebook-top-bar">
+      <h1>📖 Ebook <span>Zaawansowany</span></h1>
+      <div style="display:flex;gap:.75rem;align-items:center;flex-wrap:wrap">
+        <div class="reading-time">📖 ~4–6 godz. całość</div>
+        <button class="sidebar-toggle" id="sidebar-toggle" onclick="toggleSidebar()">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"/></svg>
+          Rozdziały
+        </button>
+      </div>
+    </div>
+
+<!-- ════════════════════════════════════════
+     ROZDZIAŁ 1
+════════════════════════════════════════ -->
+<div class="chapter active" id="ch-1">
+  <div class="chapter-header">
+    <div class="chapter-badge"><span class="cbadge-num">ROZDZIAŁ 01 / 18</span><span class="tag tp">Zagrożenia</span><span class="tag tc">Technicznie</span></div>
+    <h2 class="chapter-title">🎯 Ekosystem zagrożeń dla graczy — <span class="accent">głęboka analiza</span></h2>
+    <div class="chapter-meta"><span class="cmeta">⏱ ~25 min</span><span class="cmeta">📊 Poziom: średnio-zaawansowany</span></div>
+  </div>
+
+  <div class="content-block">
+    <h3>Ekonomia czarnego rynku kont gamingowych</h3>
+    <p>Konta gamingowe to pełnoprawny towar na dark webowych marketplace'ach. Aby zrozumieć, dlaczego ataki na graczy są tak powszechne, musimy najpierw zrozumieć <strong>ekonomię stojącą za tymi działaniami</strong>.</p>
+    <p>Ceny na platformach takich jak Genesis Market (zlikwidowany przez FBI w 2023) czy RussianMarket pokazują realną wartość skradzionych danych:</p>
+    <table>
+      <tr><th>Typ konta / danych</th><th>Szacunkowa wartość rynkowa</th><th>Dlaczego?</th></tr>
+      <tr><td>Konto Steam z inventory 500+ USD</td><td>5–15% wartości inventory</td><td>Skiny można odsprzedać na rynkach zewnętrznych</td></tr>
+      <tr><td>Konto Fortnite z rarity skinami</td><td>20–200 USD</td><td>Limited edition skiny niedostępne oficjalnie</td></tr>
+      <tr><td>Konto LoL — Master+</td><td>50–500 USD</td><td>Elo boosting, sprzedaż konta</td></tr>
+      <tr><td>Logi z infostealera (komplet)</td><td>1–10 USD</td><td>Hurtem — tysiące logów sprzedawane w pakietach</td></tr>
+      <tr><td>Dane karty płatniczej (fullz)</td><td>5–50 USD</td><td>Zależy od limitu i kraju</td></tr>
+    </table>
+    <div class="infobox tech">
+      <div class="infobox-title">🔬 Terminologia: "Fullz"</div>
+      <p>W żargonie cyberprzestępczym "fullz" oznacza kompletny zestaw danych osobowych — imię, nazwisko, adres, numer PESEL/SSN, data urodzenia, numer karty z CVV i datą ważności. Kompletny profil pozwala na kradzież tożsamości, nie tylko jednorazowe oszustwo.</p>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <h3>Aktorzy zagrożeń — kto tak naprawdę atakuje graczy?</h3>
+    <p>Nie każdy atak to dzieło zaawansowanego hakera. W praktyce ekosystem atakujących dzieli się na kilka kategorii:</p>
+    <div class="card-grid card-grid-2">
+      <div class="mini-card">
+        <div class="mc-icon">🎓</div>
+        <h4>Script Kiddies</h4>
+        <p>Używają gotowych narzędzi bez pełnego rozumienia ich działania. Odpowiedzialni za masowe, niecelowane ataki — credential stuffing i kampanie phishingowe z gotowych kitów. <strong>Stanowią ~70% wszystkich ataków.</strong></p>
+      </div>
+      <div class="mini-card">
+        <div class="mc-icon">💼</div>
+        <h4>Cyberprzestępcy ekonomiczni</h4>
+        <p>Działają dla zysku, posiadają umiejętności techniczne. Tworzą własne narzędzia, kupują dostęp do botnetów, organizują operacje credential stuffing na skalę. Często działają w ramach luźnych grup.</p>
+      </div>
+      <div class="mini-card">
+        <div class="mc-icon">🏭</div>
+        <h4>Zorganizowane grupy</h4>
+        <p>Hierarchiczne struktury z podziałem ról: developer złośliwego kodu, operator, cashier (wypłacający środki), money mule. Działają jak firmy — mają "działy HR", płacą "pracownikom".</p>
+      </div>
+      <div class="mini-card">
+        <div class="mc-icon">🎮</div>
+        <h4>Cheaterzy-przestępcy</h4>
+        <p>Gracze, którzy sprzedają cheaty z ukrytym malware jako dodatkowym "produktem". Model biznesowy: darmowy cheat + kradzież danych z kont ofiar.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <h3>Credential Stuffing — mechanizm i skala</h3>
+    <p>Credential stuffing to jeden z najgroźniejszych i najszerzej stosowanych wektorów ataku. Zrozumienie jego mechanizmu pomaga pojąć, dlaczego <strong>unikalne hasła do każdego serwisu są absolutnie kluczowe</strong>.</p>
+    <div class="steps-list">
+      <div class="step-row"><div class="step-circle">1</div><p><strong>Pozyskanie bazy danych</strong> — atakujący kupuje lub pobiera listę par login:hasło z wycieku (np. z forum, sklepu, mniej popularnej gry). Bazy liczące miliardy wpisów są dostępne za kilkadziesiąt dolarów.</p></div>
+      <div class="step-row"><div class="step-circle">2</div><p><strong>Przygotowanie ataku</strong> — używając narzędzi jak Sentry MBA, SNIPR, OpenBullet, atakujący konfiguruje "config file" dla docelowego serwisu (np. Steam). Config zawiera informacje o strukturze żądań HTTP, rozwiązywaniu CAPTCHA (usługi 2captcha, anti-captcha), rotacji proxy.</p></div>
+      <div class="step-row"><div class="step-circle">3</div><p><strong>Wykonanie</strong> — narzędzie automatycznie testuje tysiące par login:hasło. Szybkość: 10–100 żądań na sekundę przy dobrej konfiguracji. Wymagane: lista proxy (residential proxies omijają blacklisty IP) lub sieć botnetów.</p></div>
+      <div class="step-row"><div class="step-circle">4</div><p><strong>Ekstrakcja</strong> — narzędzie zapisuje do pliku "hity" — konta, na które udało się zalogować. Następuje błyskawiczne przejęcie wartościowych kont, zanim właściciel zauważy podejrzane logowanie.</p></div>
+    </div>
+    <div class="code-block" data-lang="log">
+<code><span class="cm"># Przykład wpisu w logu credential stuffing (zanonimizowany)</span>
+<span class="str">user@example.com</span>:<span class="str">haslo123</span> → <span class="kw">HIT</span> [Steam] inventory: <span class="num">847.32 USD</span>
+<span class="str">gamer99@gmail.com</span>:<span class="str">Minecraft2022</span> → <span class="kw">HIT</span> [Epic] skins: <span class="num">12</span>
+<span class="str">player@wp.pl</span>:<span class="str">qwerty1</span> → MISS [Steam]
+<span class="cm"># Atakujący przetwarza 50,000 par / godzinę przy 1% hit rate = 500 przejętych kont</span></code>
+    </div>
+    <div class="infobox warn">
+      <div class="infobox-title">⚠️ Sprawdź, czy Twoje dane wyciekły</div>
+      <p>Serwis <strong>haveibeenpwned.com</strong> (prowadzony przez Troya Hunta, eksperta ds. bezpieczeństwa) pozwala sprawdzić, czy Twój adres e-mail figuruje w znanych wyciekach. Baza zawiera ponad 12 miliardów skradzionych kont. Jeśli Twój e-mail tam jest — natychmiast zmień hasła na wszystkich powiązanych serwisach.</p>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <h3>Attack Surface graczy — gdzie jesteście narażeni?</h3>
+    <p>Koncepcja <em>attack surface</em> (powierzchni ataku) opisuje wszystkie punkty, przez które atakujący może wejść do systemu. Dla gracza ta powierzchnia jest zaskakująco duża:</p>
+    <ul>
+      <li><strong>Klient gry</strong> — exploity w silniku, złośliwe modyfikacje, podatności w systemie aktualizacji</li>
+      <li><strong>Sieć podczas gry</strong> — DDoS na IP gracza (widoczne przez P2P), man-in-the-middle w sieciach publicznych</li>
+      <li><strong>Platforma dystrybucji</strong> — Steam, Epic — phishing, fałszywe strony logowania, złośliwe programy podszywające się pod klienta</li>
+      <li><strong>Komunikatory gamingowe</strong> — Discord, TeamSpeak — złośliwe linki, fałszywe boty, exploity w podglądzie linków</li>
+      <li><strong>Rynek zewnętrzny</strong> — strony skin tradingu, portale sprzedaży kont — brak weryfikacji, escrow scam</li>
+      <li><strong>System operacyjny</strong> — outdated drivers, brak aktualizacji Windows, wyłączony UAC "dla cheatów"</li>
+      <li><strong>Przeglądarka</strong> — złośliwe rozszerzenia, cross-site scripting na forach gamingowych</li>
+    </ul>
+    <div class="deep-dive">
+      <div class="deep-dive-title">🔬 Deep Dive: Anti-cheat jako wektor ataku</div>
+      <p>Systemy anti-cheat działające na poziomie kernela (jak Vanguard od Riot, EasyAntiCheat, BattlEye) mają głęboki dostęp do systemu operacyjnego — działają z najwyższymi uprawnieniami (ring 0). Z jednej strony skutecznie wykrywają cheaty, z drugiej <strong>stają się atrakcyjnym celem dla atakujących</strong>.</p>
+      <p>Zhackowany lub sfałszowany sterownik anti-cheat dałby pełny dostęp do systemu — keylogger, dostęp do pamięci innych procesów (w tym menedżera haseł), wyłączenie EDR. Dlatego instaluj gry wyłącznie z oficjalnych źródeł i weryfikuj podpisy cyfrowe instalatorów.</p>
+    </div>
+  </div>
+
+  <div class="example-box">
+    <div class="ex-label">📋 Operacja "Cookie Theft" — Steam (2022)</div>
+    <p>W 2022 roku Google TAG (Threat Analysis Group) udokumentowała kampanię, w której atakujący wysyłali graczom-streamerom oferty sponsorskie. Złośliwe pliki PDF zawierały linki do "demo gry" — w rzeczywistości infostealer kradnący <strong>session cookies</strong> przeglądarki.</p>
+    <p>Skradzione cookies pozwoliły ominąć 2FA — atakujący nie potrzebowali hasła ani kodu, tylko aktywnej sesji. <strong>Kluczowy wniosek:</strong> wylogowuj się z kont na współdzielonych komputerach i regularnie unieważniaj aktywne sesje w ustawieniach platformy.</p>
+  </div>
+
+  <div class="chapter-nav">
+    <span style="color:var(--tm);font-family:var(--fm);font-size:.7rem">← Początek ebooka</span>
+    <button class="btn btn-purple" onclick="nextCh(1)">Rozdział 2: Entropia haseł →</button>
+  </div>
+</div><!-- /ch-1 -->
+
+<!-- ════════════════════════════════════════
+     ROZDZIAŁ 2
+════════════════════════════════════════ -->
+<div class="chapter" id="ch-2">
+  <div class="chapter-header">
+    <div class="chapter-badge"><span class="cbadge-num">ROZDZIAŁ 02 / 18</span><span class="tag tp">Zagrożenia</span><span class="tag tc">Kryptografia</span></div>
+    <h2 class="chapter-title">🔑 Entropia haseł, hashowanie <span class="accent">i kryptografia w praktyce</span></h2>
+    <div class="chapter-meta"><span class="cmeta">⏱ ~30 min</span><span class="cmeta">📊 Poziom: zaawansowany</span></div>
+  </div>
+
+  <div class="content-block">
+    <h3>Entropia — matematyka bezpieczeństwa hasła</h3>
+    <p>Entropia hasła to miara jego nieprzewidywalności, wyrażana w bitach. Im więcej bitów entropii, tym trudniejsze do złamania. Wzór jest prosty:</p>
+    <div class="infobox tech">
+      <div class="infobox-title">📐 Wzór na entropię hasła</div>
+      <p><strong>H = L × log₂(N)</strong></p>
+      <p>Gdzie: <strong>H</strong> = entropia (bity), <strong>L</strong> = długość hasła, <strong>N</strong> = rozmiar alfabetu (liczba możliwych znaków na pozycję)</p>
+    </div>
+    <table>
+      <tr><th>Typ hasła</th><th>Alfabet (N)</th><th>Długość (L)</th><th>Entropia (H)</th><th>Czas łamania*</th></tr>
+      <tr><td>Tylko cyfry: 1234</td><td>10</td><td>4</td><td>13 bitów</td><td>Chwile</td></tr>
+      <tr><td>Małe litery: password</td><td>26</td><td>8</td><td>38 bitów</td><td>Minuty</td></tr>
+      <tr><td>Mieszane: P@ssw0rd!</td><td>95</td><td>9</td><td>59 bitów</td><td>Godziny–dni</td></tr>
+      <tr><td>Losowe: xK#9mPz2@q!</td><td>95</td><td>11</td><td>72 bity</td><td>Lata</td></tr>
+      <tr><td>Passphrase: 4 słowa</td><td>7776†</td><td>4 słowa</td><td>51 bitów</td><td>Setki lat</td></tr>
+    </table>
+    <p style="font-size:.8rem;color:var(--tm)">* Przy założeniu 10⁹ prób/sekundę (GPU). † Liczba słów w słowniku Diceware.</p>
+    <div class="infobox">
+      <div class="infobox-title">💡 Dlaczego passphrase jest tak skuteczna?</div>
+      <p>Passphrase z 4 losowych słów (np. "koń-banan-księżyc-rakieta") ma entropię ~51 bitów — porównywalną z losowym hasłem 9-znakowym, ale jest <strong>wielokrotnie łatwiejsza do zapamiętania</strong>. Przy 5 słowach entropia rośnie do ~64 bitów, a przy 6 — do ~77 bitów, co czyni ją praktycznie nie do złamania brute force.</p>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <h3>Jak serwisy przechowują hasła — hashowanie</h3>
+    <p>Dobrze zabezpieczony serwis nigdy nie przechowuje Twojego hasła w postaci jawnej (plaintext). Zamiast tego stosuje <strong>funkcję hashującą</strong> — jednokierunkową operację matematyczną, której nie można (w teorii) odwrócić.</p>
+    <div class="steps-list">
+      <div class="step-row"><div class="step-circle">1</div><p>Rejestrujesz się z hasłem <code style="font-family:var(--fm);color:var(--green);font-size:.85rem">MyPassword123</code>. Serwis <strong>nie zapisuje go</strong>.</p></div>
+      <div class="step-row"><div class="step-circle">2</div><p>Serwis oblicza hash: <code style="font-family:var(--fm);color:var(--green);font-size:.85rem">bcrypt("MyPassword123", salt) → $2b$12$...</code> i zapisuje ten ciąg.</p></div>
+      <div class="step-row"><div class="step-circle">3</div><p>Przy logowaniu hashujesz podane hasło i <strong>porównujesz wyniki</strong>. Jeśli hasz się zgadza — dostęp przyznany.</p></div>
+      <div class="step-row"><div class="step-circle">4</div><p>Przy wycieku bazy danych atakujący ma tylko hashe — musi je "złamać" przez Rainbow Tables lub brute force.</p></div>
+    </div>
+
+    <h4>Algorytmy hashowania — ranking bezpieczeństwa</h4>
+    <table>
+      <tr><th>Algorytm</th><th>Ocena bezpieczeństwa</th><th>Dlaczego?</th></tr>
+      <tr><td>MD5</td><td>❌ Przestarzały</td><td>Kolizje, brak soli, GPU crackuje mld/s</td></tr>
+      <tr><td>SHA-1</td><td>❌ Przestarzały</td><td>Kolizje teoretycznie i praktycznie udowodnione</td></tr>
+      <tr><td>SHA-256 (bez soli)</td><td>⚠️ Nieodpowiedni do haseł</td><td>Zbyt szybki — GPU liczy miliardy/s</td></tr>
+      <tr><td>bcrypt</td><td>✅ Dobry</td><td>Celowo wolny, wbudowana sól, cost factor</td></tr>
+      <tr><td>Argon2id</td><td>✅ Najlepszy</td><td>Odporny na GPU i ASIC, zwycięzca PHC 2015</td></tr>
+      <tr><td>scrypt</td><td>✅ Dobry</td><td>Memory-hard, trudny do zrównoleglenia</td></tr>
+    </table>
+
+    <div class="deep-dive">
+      <div class="deep-dive-title">🔬 Deep Dive: Rainbow Tables i ochrona przez salt</div>
+      <p>Rainbow table to prekalkulowana tabela odwzorowań hash → hasło. Dla MD5 tabele zajmują dziesiątki GB, ale pozwalają na błyskawiczne złamanie dowolnego hasła ze słownika.</p>
+      <p><strong>Salt</strong> to losowy ciąg dołączany do hasła przed hashowaniem, unikalny dla każdego użytkownika. Dzięki temu dwa identyczne hasła dają różne hashe. Rainbow tables stają się bezużyteczne — nie da się prekalkulować tablicy dla każdej możliwej wartości soli. To dlatego <strong>każdy nowoczesny algorytm (bcrypt, Argon2) automatycznie używa soli</strong>.</p>
+      <p>Możesz sam sprawdzić jakość hashowania serwisu — po rejestracji zarejestruj dwa konta z tym samym hasłem i poproś support o zrzut (lub użyj narzędzi deweloperskich). Jeśli mają ten sam hash — serwis nie używa soli. To poważny red flag.</p>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <h3>Jak działają password crackery — narzędzia atakujących</h3>
+    <p>Zrozumienie narzędzi atakujących pozwala dobrać odpowiednio silne hasła. Dwa najpopularniejsze:</p>
+    <div class="card-grid card-grid-2">
+      <div class="mini-card">
+        <div class="mc-icon">⚡</div>
+        <h4>Hashcat</h4>
+        <p>Najszybszy cracker na GPU. RTX 4090 łamie MD5 z prędkością ~164 miliardów hashy/sekundę. bcrypt z cost 12 — zaledwie ~200/sekundę. To pokazuje <strong>ogromną różnicę</strong> między algorytmami.</p>
+      </div>
+      <div class="mini-card">
+        <div class="mc-icon">🔓</div>
+        <h4>John the Ripper</h4>
+        <p>Klasyk, popularny w CTF i pentestach. Obsługuje setki formatów hashy. Tryby ataku: wordlist, incremental (brute force), rules (modyfikacje słów), mask (wzorce jak ?u?l?l?l?d?d).</p>
+      </div>
+    </div>
+    <div class="code-block" data-lang="bash">
+<code><span class="cm"># Przykład reguły hashcat — pokazuje jak "P@ssw0rd" jest generowane z "password"</span>
+<span class="fn">hashcat</span> -a 0 -r <span class="str">rules/best64.rule</span> hashes.txt wordlist.txt
+
+<span class="cm"># Maska dla hasła typu "Minecraft2022!" (Pierwsza wielka, słowo, rok, znak)</span>
+<span class="fn">hashcat</span> -a 3 hashes.txt <span class="str">?u?l?l?l?l?l?l?l?d?d?d?d?s</span>
+
+<span class="cm"># bcrypt cost 12 vs MD5 — różnica w prędkości (RTX 4090)</span>
+<span class="cm"># MD5:    ~164,000,000,000 H/s</span>
+<span class="cm"># bcrypt: ~        200 H/s  ← 820 milionów razy wolniej!</span></code>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <h3>Menedżery haseł — porównanie techniczne</h3>
+    <p>Menedżer haseł to nie tylko wygoda — to <strong>konieczność</strong> przy prawidłowej higienie bezpieczeństwa. Oto porównanie techniczne popularnych rozwiązań:</p>
+    <div class="tool-list">
+      <div class="tool-item"><div class="tool-name">Bitwarden</div><span class="tool-badge tb-os">Open Source</span><span class="tool-badge tb-free">Darmowy</span><div class="tool-desc">AES-256 + PBKDF2-SHA256 (600,000 iteracji). Szyfrowanie end-to-end, zero-knowledge. Self-hosting możliwy. Audytowany.</div></div>
+      <div class="tool-item"><div class="tool-name">KeePassXC</div><span class="tool-badge tb-os">Open Source</span><span class="tool-badge tb-free">Darmowy</span><div class="tool-desc">AES-256 lub ChaCha20. Baza lokalna (.kdbx). Argon2 do derywacji klucza. Brak chmury — backup po stronie użytkownika.</div></div>
+      <div class="tool-item"><div class="tool-name">1Password</div><span class="tool-badge tb-paid">Płatny</span><div class="tool-desc">AES-256 + Secret Key (38-znakowy klucz dołączany do master password). Audit log, Travel Mode. Dobry UX.</div></div>
+      <div class="tool-item"><div class="tool-name">Dashlane</div><span class="tool-badge tb-paid">Płatny</span><div class="tool-desc">AES-256-GCM + Argon2d. Wbudowany Dark Web Monitor skanujący wycieki. Integracja z Have I Been Pwned.</div></div>
+    </div>
+    <div class="infobox success">
+      <div class="infobox-title">✅ Rekomendacja dla gracza</div>
+      <p><strong>Bitwarden</strong> to najlepszy wybór dla większości — darmowy, open source, audytowany, działa na wszystkich platformach. Jeśli chcesz pełną kontrolę i nie ufasz żadnej chmurze — <strong>KeePassXC</strong> z bazą synchronizowaną przez własny Nextcloud lub zaszyfrowany folder w chmurze.</p>
+    </div>
+  </div>
+
+  <div class="example-box">
+    <div class="ex-label">📋 Wyciek bazy RockYou (2009) — lekcja na zawsze</div>
+    <p>W 2009 roku serwis społecznościowy RockYou.com przechowywał 32 miliony haseł w formacie <strong>plaintext</strong> (dosłownie — bez hashowania). Po włamaniu hasła stały się publicznie dostępne.</p>
+    <p>Plik rockyou.txt jest dziś podstawowym słownikiem w każdym narzędziu do crackowania haseł. Jeśli Twoje hasło jest na tej liście (a znajdziesz tam "123456", "password", imiona, nazwy gier) — jest ono łamane w <strong>ułamku sekundy</strong> przez każdy cracker na świecie. Lista zawiera też "hasła z literówkami" i "inteligentne modyfikacje" — słowniki hashcata uwzględniają tysiące reguł transformacji.</p>
+  </div>
+
+  <div class="chapter-nav">
+    <button class="btn btn-outline" onclick="showCh(1)">← Rozdział 1</button>
+    <button class="btn btn-purple" onclick="nextCh(2)">Rozdział 3: 2FA i FIDO2 →</button>
+  </div>
+</div><!-- /ch-2 -->
+
+<!-- ════════════════════════════════════════
+     ROZDZIAŁ 3
+════════════════════════════════════════ -->
+<div class="chapter" id="ch-3">
+  <div class="chapter-header">
+    <div class="chapter-badge"><span class="cbadge-num">ROZDZIAŁ 03 / 18</span><span class="tag tp">Zagrożenia</span><span class="tag tc">Protokoły</span></div>
+    <h2 class="chapter-title">🛡️ Uwierzytelnianie dwuskładnikowe — <span class="accent">technikalia, TOTP i FIDO2</span></h2>
+    <div class="chapter-meta"><span class="cmeta">⏱ ~25 min</span><span class="cmeta">📊 Poziom: zaawansowany</span></div>
+  </div>
+
+  <div class="content-block">
+    <h3>Jak działa TOTP — od środka</h3>
+    <p>TOTP (Time-based One-Time Password, RFC 6238) to standard stojący za Google Authenticator, Authy i innymi aplikacjami. Zrozumienie jego działania wyjaśnia, dlaczego jest bezpieczniejszy od SMS, ale wciąż podatny na pewne ataki.</p>
+    <div class="steps-list">
+      <div class="step-row"><div class="step-circle">1</div><p><strong>Shared secret</strong> — podczas konfiguracji 2FA serwer generuje losowy klucz (zwykle 20 bajtów / 160 bitów), kodowany jako Base32 i zakodowany w QR kodzie. Twoja aplikacja przechowuje ten sekret bezpiecznie.</p></div>
+      <div class="step-row"><div class="step-circle">2</div><p><strong>Obliczenie kodu</strong> — aplikacja oblicza: <code style="font-family:var(--fm);color:var(--green);font-size:.85rem">HMAC-SHA1(secret, floor(time/30))</code>. Wynik to 6-cyfrowy kod zmieniający się co 30 sekund.</p></div>
+      <div class="step-row"><div class="step-circle">3</div><p><strong>Weryfikacja</strong> — serwer niezależnie oblicza ten sam kod (ma ten sam sekret i ten sam czas). Akceptuje kody z okna ±1 okres (czyli ±30s tolerancja zegarowa).</p></div>
+      <div class="step-row"><div class="step-circle">4</div><p><strong>Ważność</strong> — każdy kod jest jednorazowy. Serwer odrzuca ponowne użycie tego samego kodu (nonce replay protection).</p></div>
+    </div>
+    <div class="code-block" data-lang="python">
+<code><span class="cm"># Uproszczona implementacja TOTP w Pythonie</span>
+<span class="kw">import</span> hmac, hashlib, time, struct, base64
+
+<span class="kw">def</span> <span class="fn">totp</span>(secret_b32: str) -> str:
+    secret = base64.b32decode(secret_b32.upper())
+    timestamp = <span class="fn">int</span>(time.time()) // <span class="num">30</span>  <span class="cm"># okno 30 sekund</span>
+    msg = struct.pack(<span class="str">'>Q'</span>, timestamp)       <span class="cm"># big-endian 8 bajtów</span>
+    h = hmac.new(secret, msg, hashlib.sha1).digest()
+    offset = h[<span class="num">-1</span>] & <span class="num">0x0F</span>
+    code = struct.unpack(<span class="str">'>I'</span>, h[offset:offset+<span class="num">4</span>])[<span class="num">0</span>] & <span class="num">0x7FFFFFFF</span>
+    <span class="kw">return</span> <span class="fn">str</span>(code % <span class="num">1_000_000</span>).zfill(<span class="num">6</span>)   <span class="cm"># 6-cyfrowy kod</span></code>
+    </div>
+    <div class="infobox tech">
+      <div class="infobox-title">🔬 Słabości TOTP</div>
+      <p><strong>Phishing w czasie rzeczywistym (MITM)</strong> — atakujący ustawia proxy między Tobą a Steam. Wpisujesz dane na fałszywej stronie, proxy przekazuje je natychmiast do prawdziwego Steam i loguje się na Twoje konto — wszystko w czasie krótszym niż ważność kodu (30s). Kod 2FA zostaje "zużyty" przez atakującego. FIDO2 jest odporny na ten atak.</p>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <h3>FIDO2 / WebAuthn — następna generacja uwierzytelniania</h3>
+    <p>FIDO2 (Fast Identity Online 2) to standard opracowany przez Alliance FIDO i W3C, który rozwiązuje fundamentalne słabości haseł i TOTP. Jest oparty na <strong>kryptografii klucza publicznego</strong>.</p>
+    <div class="steps-list">
+      <div class="step-row"><div class="step-circle">1</div><p><strong>Rejestracja</strong> — urządzenie (klucz sprzętowy, telefon, laptop z TPM) generuje parę kluczy: <em>prywatny</em> (nigdy nie opuszcza urządzenia) i <em>publiczny</em> (wysyłany do serwisu). Każdy serwis otrzymuje unikalną parę — brak możliwości korelacji między serwisami.</p></div>
+      <div class="step-row"><div class="step-circle">2</div><p><strong>Uwierzytelnianie</strong> — serwis wysyła losowe <em>challenge</em>. Urządzenie podpisuje je kluczem prywatnym. Serwis weryfikuje podpis kluczem publicznym. Żadne tajne dane nie są przesyłane przez sieć.</p></div>
+      <div class="step-row"><div class="step-circle">3</div><p><strong>Ochrona przed phishingiem</strong> — FIDO2 kryptograficznie wiąże poświadczenie z domeną (origin binding). Podpisanie challenge dla <em>steam-fake.ru</em> kluczem zarejestrowanym dla <em>steampowered.com</em> jest technicznie niemożliwe. Atakujący nie może użyć Twoich danych na innej domenie.</p></div>
+    </div>
+
+    <h4>Passkeys — FIDO2 dla każdego</h4>
+    <p>Passkeys to implementacja FIDO2 zintegrowana z systemami operacyjnymi (Windows Hello, Face ID, Touch ID). Pozwala używać telefonu lub komputera jako klucza sprzętowego bez dodatkowych urządzeń.</p>
+    <table>
+      <tr><th>Cecha</th><th>Hasło</th><th>TOTP (2FA)</th><th>FIDO2 / Passkey</th></tr>
+      <tr><td>Odporność na phishing</td><td>❌</td><td>⚠️ Częściowa</td><td>✅ Pełna</td></tr>
+      <tr><td>Odporność na wycieki baz</td><td>❌</td><td>✅</td><td>✅</td></tr>
+      <tr><td>Odporność na MITM</td><td>❌</td><td>❌</td><td>✅</td></tr>
+      <tr><td>Wygoda użycia</td><td>⚠️</td><td>⚠️</td><td>✅</td></tr>
+      <tr><td>Dostępność w gamingu</td><td>✅ Wszędzie</td><td>✅ Większość platform</td><td>⚠️ Rosnąca</td></tr>
+    </table>
+  </div>
+
+  <div class="content-block">
+    <h3>Klucze sprzętowe — YubiKey i alternatywy</h3>
+    <p>Fizyczne klucze U2F/FIDO2 to najsilniejsza forma 2FA dostępna dla konsumentów. Działają jak inteligentne karty z wbudowanym procesorem kryptograficznym.</p>
+    <div class="tool-list">
+      <div class="tool-item"><div class="tool-name">YubiKey 5 NFC</div><span class="tool-badge tb-paid">~200 zł</span><div class="tool-desc">FIDO2, U2F, OTP, PIV, OpenPGP. USB-A + NFC. Najlepszy wybór ogólnego przeznaczenia.</div></div>
+      <div class="tool-item"><div class="tool-name">YubiKey Security Key</div><span class="tool-badge tb-paid">~100 zł</span><div class="tool-desc">Tylko FIDO2/U2F. Tańszy wariant — wystarczający do ochrony kont gamingowych.</div></div>
+      <div class="tool-item"><div class="tool-name">Google Titan Key</div><span class="tool-badge tb-paid">~130 zł</span><div class="tool-desc">FIDO2/U2F. Produkowany przez Google, dostępny w UE przez Google Store.</div></div>
+      <div class="tool-item"><div class="tool-name">OnlyKey</div><span class="tool-badge tb-paid">~150 zł</span><div class="tool-desc">Open source, dodatkowy PIN na urządzeniu, obsługuje TOTP. Bardziej zaawansowany.</div></div>
+    </div>
+    <div class="infobox warn">
+      <div class="infobox-title">⚠️ Steam i klucze sprzętowe</div>
+      <p>Steam Guard Mobile Authenticator to <strong>autorski system</strong> Valve, nie standardowy TOTP. Nie da się go używać z aplikacją Google Authenticator — wymagana jest aplikacja Steam. Klucze sprzętowe FIDO2 nie są aktualnie wspierane przez Steam jako jedyne 2FA, choć można je dodać do konta. Riot Games, Epic i Discord obsługują już FIDO2 w różnym zakresie.</p>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <h3>SIM Swap — jak to technicznie działa</h3>
+    <p>SIM swap (przejęcie numeru telefonu) to atak wymierzony w SMS 2FA. Mimo że wymaga więcej pracy niż credential stuffing, jest stosowany wobec wartościowych celów.</p>
+    <div class="steps-list">
+      <div class="step-row"><div class="step-circle">1</div><p><strong>OSINT na ofiarę</strong> — atakujący zbiera informacje: imię i nazwisko, PESEL, adres, numer konta — z mediów społecznościowych, wycieków danych, phishingu.</p></div>
+      <div class="step-row"><div class="step-circle">2</div><p><strong>Kontakt z operatorem</strong> — dzwoni do biura obsługi, podszywając się pod ofiarę. Używa zebranych danych do weryfikacji tożsamości. Prosi o przeniesienie numeru na nową kartę SIM.</p></div>
+      <div class="step-row"><div class="step-circle">3</div><p><strong>Przejęcie numeru</strong> — jeśli operator zostanie oszukany, ofiara traci sygnał (karta SIM deaktywowana). Atakujący odbiera wszystkie SMS-y, w tym kody 2FA.</p></div>
+      <div class="step-row"><div class="step-circle">4</div><p><strong>Szybkie działanie</strong> — ofiara zauważy utratę sygnału po kilku minutach. W tym czasie atakujący resetuje hasła i przejmuje konta.</p></div>
+    </div>
+    <div class="infobox success">
+      <div class="infobox-title">✅ Ochrona przed SIM swap</div>
+      <p><strong>1.</strong> Zastąp SMS 2FA aplikacją TOTP lub kluczem sprzętowym tam, gdzie możliwe. <strong>2.</strong> Ustaw u operatora PIN do zmian na koncie (T-Mobile, Play, Orange oferują taką opcję). <strong>3.</strong> Użyj osobnego numeru "tylko do 2FA" — niezwiązanego z Twoją tożsamością publiczną. <strong>4.</strong> Rozważ eSIM jako alternatywę — trudniejszy do przejęcia.</p>
+    </div>
+  </div>
+
+  <div class="deep-dive">
+    <div class="deep-dive-title">🔬 Deep Dive: Evilginx2 — real-time phishing proxy</div>
+    <p>Evilginx2 to framework do ataków typu adversary-in-the-middle (AiTM), który potrafi przechwycić sesję nawet po poprawnym uwierzytelnieniu z 2FA. Działa jako transparentny reverse proxy — ofiara widzi prawdziwą stronę (przez proxy), ale atakujący przechwytuje session cookies.</p>
+    <p>Narzędzie jest open source i legalnie używane w pentestach. Demonstruje jednak kluczową słabość TOTP: <strong>sesja po zalogowaniu nie jest chroniona przez 2FA</strong>. Po przejęciu cookies atakujący może impersonować zalogowanego użytkownika bez znajomości hasła ani kodu 2FA.</p>
+    <p><strong>Ochrona:</strong> FIDO2 jest odporny, bo challenge jest wiązany z domeną. Dodatkowo warto włączyć "wylogowywanie z innych urządzeń" po zmianie hasła i regularnie weryfikować aktywne sesje (dostępne w Steam: Ustawienia → Bezpieczeństwo → Zarządzaj autoryzowanymi urządzeniami).</p>
+  </div>
+
+  <div class="chapter-nav">
+    <button class="btn btn-outline" onclick="showCh(2)">← Rozdział 2</button>
+    <button class="btn btn-purple" onclick="nextCh(3)">Rozdział 4: Phishing →</button>
+  </div>
+</div><!-- /ch-3 -->
+
+<div class="chapter" id="ch-4">
+  <div class="chapter-header">
+    <div class="chapter-badge"><span class="cbadge-num">ROZDZIAŁ 04 / 18</span><span class="tag to">Ataki</span><span class="tag tp">Technicznie</span></div>
+    <h2 class="chapter-title">🎣 Anatomia ataku phishingowego — <span class="accent">od rekonesansu do przejęcia sesji</span></h2>
+    <div class="chapter-meta"><span class="cmeta">⏱ ~25 min</span><span class="cmeta">📊 Średnio-zaawansowany</span></div>
+  </div>
+
+  <div class="content-block">
+    <h3>Fazy ataku phishingowego</h3>
+    <p>Profesjonalny atak phishingowy to nie przypadkowy e-mail — to <strong>wieloetapowa operacja</strong> wymagająca przygotowania. Zrozumienie każdej fazy pomaga rozpoznać atak zanim zadziała.</p>
+    <div class="steps-list">
+      <div class="step-row"><div class="step-circle">1</div><p><strong>Rekonesans (OSINT)</strong> — atakujący zbiera informacje o celu: adres e-mail, platforma gamingowa, nick, aktywność na forach. Social media, Steam Community, bazy wycieków. Im więcej wie, tym bardziej spersonalizowany atak.</p></div>
+      <div class="step-row"><div class="step-circle">2</div><p><strong>Budowa infrastruktury</strong> — rejestracja domeny łudząco podobnej do oryginału (typosquatting), konfiguracja serwera phishingowego, zakup certyfikatu SSL (dla "kłódki"), konfiguracja skrzynki mailowej.</p></div>
+      <div class="step-row"><div class="step-circle">3</div><p><strong>Przygotowanie przynęty</strong> — sklonowanie wyglądu strony logowania Steam/Epic/Riot, dodanie proxy przekazującego dane do prawdziwej platformy (AiTM), przygotowanie treści wiadomości.</p></div>
+      <div class="step-row"><div class="step-circle">4</div><p><strong>Wysyłka i przechwycenie</strong> — rozesłanie wiadomości (e-mail, Discord, SMS), czekanie na ofiarę. Przy AiTM — automatyczne przechwycenie session cookie po zalogowaniu.</p></div>
+      <div class="step-row"><div class="step-circle">5</div><p><strong>Monetyzacja</strong> — użycie skradzionych danych do przejęcia konta, sprzedaż inventory, handel skradzionymi danymi lub dostępem.</p></div>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <h3>Typosquatting — analiza fałszywych domen</h3>
+    <p>Typosquatting to rejestrowanie domen podobnych do prawdziwych, by zmylić ofiarę. Techniki:</p>
+    <table>
+      <tr><th>Technika</th><th>Oryginał</th><th>Fałszywa domena</th></tr>
+      <tr><td>Zamiana litery</td><td>steampowered.com</td><td>stearnpowered.com (rn → m)</td></tr>
+      <tr><td>Dodatkowy znak</td><td>epicgames.com</td><td>epic-games.com</td></tr>
+      <tr><td>Inna TLD</td><td>steampowered.com</td><td>steampowered.ru / .net / .io</td></tr>
+      <tr><td>Subdomena</td><td>steampowered.com</td><td>steampowered.com.login-verify.ru</td></tr>
+      <tr><td>Homoglyph</td><td>steam.com</td><td>ѕteam.com (cyrylica ѕ ≠ s)</td></tr>
+    </table>
+    <div class="infobox tech">
+      <div class="infobox-title">🔬 Homoglify — niewidoczna podmiana</div>
+      <p>Homoglify to znaki z różnych alfabetów wyglądające identycznie. Cyrylickie "а" wygląda jak łacińskie "a", ale to inne znaki Unicode. URL <code style="font-family:var(--fm);color:var(--green)">steаm.com</code> (z cyrylickim а) wygląda identycznie jak <code style="font-family:var(--fm);color:var(--green)">steam.com</code>, ale prowadzi na inną stronę. Narzędzia jak IDN checker pozwalają wykryć takie ataki.</p>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <h3>Adversary-in-the-Middle (AiTM) — jak działa w praktyce</h3>
+    <p>AiTM to zaawansowana wersja phishingu, która pokonuje 2FA przez przechwycenie sesji w czasie rzeczywistym. Narzędzia: Evilginx2, Modlishka, Muraena.</p>
+    <div class="steps-list">
+      <div class="step-row"><div class="step-circle">1</div><p>Ofiara wchodzi na fałszywą stronę — wygląda jak Steam. Atakujący działa jako <strong>transparentny proxy</strong> między ofiarą a prawdziwym Steam.</p></div>
+      <div class="step-row"><div class="step-circle">2</div><p>Ofiara wpisuje login i hasło → proxy przekazuje je do Steam → Steam wysyła kod 2FA → proxy wyświetla monit o kod ofierze.</p></div>
+      <div class="step-row"><div class="step-circle">3</div><p>Ofiara wpisuje kod 2FA → proxy przekazuje go do Steam → Steam wystawia <strong>session cookie</strong> → proxy <strong>przechwytuje cookie</strong>.</p></div>
+      <div class="step-row"><div class="step-circle">4</div><p>Atakujący ma session cookie = jest zalogowany jako ofiara, bez znajomości hasła i kodu 2FA. Cookie jest ważne dopóki sesja nie wygaśnie.</p></div>
+    </div>
+    <div class="infobox success">
+      <div class="infobox-title">✅ Jedyna skuteczna ochrona przed AiTM</div>
+      <p><strong>FIDO2/WebAuthn (passkey, klucz sprzętowy)</strong> — challenge jest kryptograficznie związany z domeną. Proxy nie może użyć Twojego podpisu dla innej domeny. To jedyna metoda 2FA w pełni odporna na AiTM. Dlatego klucze sprzętowe to złoty standard dla kont o wysokiej wartości.</p>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <h3>Analiza nagłówków e-mail — jak sprawdzić prawdziwe źródło</h3>
+    <p>Każdy e-mail zawiera <strong>nagłówki techniczne</strong> ujawniające jego prawdziwe źródło. Większość klientów mailowych je ukrywa, ale można je wyświetlić.</p>
+    <div class="code-block" data-lang="email headers">
+<code><span class="cm"># Prawdziwy e-mail od Steam:</span>
+From: no-reply@steampowered.com
+Return-Path: &lt;no-reply@steampowered.com&gt;
+Received: from mail.steampowered.com (209.197.3.XX)
+Authentication-Results: dkim=pass; spf=pass; dmarc=pass
+
+<span class="cm"># Phishingowy e-mail "od Steam":</span>
+From: "Steam Support" &lt;support@steam-secure-login.ru&gt;
+Return-Path: &lt;bounce@random-server.xyz&gt;
+Received: from 185.220.101.XX (unknown)
+Authentication-Results: dkim=fail; spf=fail; dmarc=fail</code>
+    </div>
+    <div class="deep-dive">
+      <div class="deep-dive-title">🔬 SPF, DKIM, DMARC — techniczne zabezpieczenia e-mail</div>
+      <p><strong>SPF (Sender Policy Framework)</strong> — rekord DNS określający, które serwery mogą wysyłać e-maile w imieniu domeny. Jeśli e-mail pochodzi z serwera spoza listy SPF — fail.</p>
+      <p><strong>DKIM (DomainKeys Identified Mail)</strong> — podpis kryptograficzny dołączany do e-maila. Weryfikuje że treść nie była modyfikowana i pochodzi z autoryzowanego serwera.</p>
+      <p><strong>DMARC (Domain-based Message Authentication)</strong> — polityka określająca co robić z mailami które nie przejdą SPF/DKIM. Może nakazać odrzucenie lub kwarantannę. Poważne organizacje jak Steam mają politykę <code style="font-family:var(--fm);color:var(--green)">p=reject</code>.</p>
+    </div>
+  </div>
+
+  <div class="example-box">
+    <div class="ex-label">📋 Spear phishing — celowany atak na streamera</div>
+    <p>W 2022 roku atakujący wysyłali do streamerów gamingowych spersonalizowane oferty sponsorskie. E-mail zawierał imię streamera, nazwy jego gier, propozycję konkretnej kwoty sponsoringu. Załącznik PDF otwierał stronę z "umową sponsorską" — w rzeczywistości infostealer.</p>
+    <p>Kluczowa różnica od masowego phishingu: <strong>spear phishing</strong> jest spersonalizowany na podstawie OSINT. Atakujący wiedzieli, w co grają ofiary, ile zarabiają i jak się nazywają. Dlatego ochrona prywatności online bezpośrednio zmniejsza ryzyko ukierunkowanych ataków.</p>
+  </div>
+
+  <div class="chapter-nav">
+    <button class="btn btn-outline" onclick="showCh(3)">← Rozdział 3</button>
+    <button class="btn btn-purple" onclick="nextCh(4)">Rozdział 5: Giveaway scam →</button>
+  </div>
+</div>
+
+<div class="chapter" id="ch-5">
+  <div class="chapter-header">
+    <div class="chapter-badge"><span class="cbadge-num">ROZDZIAŁ 05 / 18</span><span class="tag to">Oszustwa</span><span class="tag tp">Psychologia</span></div>
+    <h2 class="chapter-title">🎁 Giveaway scam — <span class="accent">mechanizmy, psychologia i wykrywanie</span></h2>
+    <div class="chapter-meta"><span class="cmeta">⏱ ~20 min</span><span class="cmeta">📊 Średnio-zaawansowany</span></div>
+  </div>
+
+  <div class="content-block">
+    <h3>Psychologia scamu — dlaczego to działa?</h3>
+    <p>Giveaway scamy są skuteczne nie dlatego, że są technicznie zaawansowane — ale dlatego, że <strong>wykorzystują fundamentalne mechanizmy psychologiczne</strong>. Znajomość tych mechanizmów to pierwsza linia obrony.</p>
+    <div class="card-grid card-grid-2">
+      <div class="mini-card"><div class="mc-icon">⚡</div><h4>FOMO (Fear of Missing Out)</h4><p>Strach przed przegapieniem okazji. "Zostało tylko 3 miejsca" lub "Kończy się za 10 minut" wywołuje panikę wyłączającą krytyczne myślenie. W eksperymentach FOMO redukuje czas decyzji o ~60%.</p></div>
+      <div class="mini-card"><div class="mc-icon">🏆</div><h4>Iluzja wygranej</h4><p>"Zostałeś wylosowany" aktywuje układ nagrody w mózgu. Nagroda "już zdobyta" jest znacznie trudniej porzucić niż potencjalna — to cognitive bias znany jako "endowment effect".</p></div>
+      <div class="mini-card"><div class="mc-icon">🤝</div><h4>Autorytety i social proof</h4><p>Podszywanie się pod znanych streamerów, Elona Muska czy oficjalne konta platform. "100 000 graczy już odebrało nagrody" — fikcyjne statystyki budują zaufanie.</p></div>
+      <div class="mini-card"><div class="mc-icon">💰</div><h4>Minimalna bariera wejścia</h4><p>"Tylko kliknij link" lub "Tylko zweryfikuj konto" — niskie pozornie koszty przy wysokiej nagrodzie zaburzają ocenę ryzyka.</p></div>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <h3>Infrastruktura techniczna scamu</h3>
+    <p>Za każdym większym scamem gamingowym stoi przemyślana infrastruktura techniczna:</p>
+    <div class="steps-list">
+      <div class="step-row"><div class="step-circle">1</div><p><strong>Fake OAuth</strong> — najczęstszy mechanizm. Atakujący tworzy fałszywą aplikację autoryzacyjną Discord/Steam. Ofiara klika "Zaloguj przez Discord" — prawdziwy protokół OAuth, ale aplikacja po drugiej stronie jest złośliwa i kradnie token dostępu.</p></div>
+      <div class="step-row"><div class="step-circle">2</div><p><strong>Credential harvesting page</strong> — klasyczna strona logowania sklonowana 1:1 z oryginału. Dane lądują u atakującego, ofiara jest przekierowana do prawdziwej strony (brak podejrzeń).</p></div>
+      <div class="step-row"><div class="step-circle">3</div><p><strong>Bot network</strong> — zautomatyzowane konta rozsyłające scamy. Każdy bot wysyła setki wiadomości dziennie. Gdy jedno konto zostaje zbanowane, natychmiast zastępuje je następne.</p></div>
+      <div class="step-row"><div class="step-circle">4</div><p><strong>Fake YouTube/Twitch stream</strong> — deepfake lub montaż z popularną osobą (Elon Musk, MrBeast, znany streamer). Livestream z liczebnością widzów zmanipulowaną przez boty buduje wrażenie legalności.</p></div>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <h3>Jak technicznie zweryfikować legalność giveawayu?</h3>
+    <div class="tool-list">
+      <div class="tool-item"><div class="tool-name">whois</div><span class="tool-badge tb-free">Darmowy</span><div class="tool-desc">Sprawdź kiedy domena została zarejestrowana. whois.domaintools.com — domena zarejestrowana tydzień temu = red flag.</div></div>
+      <div class="tool-item"><div class="tool-name">URLScan.io</div><span class="tool-badge tb-free">Darmowy</span><div class="tool-desc">Skanuje URL i pokazuje screenshoty, żądania sieciowe i powiązane domeny. Ujawnia ukrytą infrastrukturę scamu.</div></div>
+      <div class="tool-item"><div class="tool-name">VirusTotal</div><span class="tool-badge tb-free">Darmowy</span><div class="tool-desc">Sprawdza URL przez 90+ silników bezpieczeństwa. Jeśli choć jeden flaguje stronę — nie wchodź.</div></div>
+      <div class="tool-item"><div class="tool-name">Google Transparency</div><span class="tool-badge tb-free">Darmowy</span><div class="tool-desc">transparencyreport.google.com/safe-browsing — sprawdza czy strona jest na listach Safe Browsing.</div></div>
+    </div>
+  </div>
+
+  <div class="deep-dive">
+    <div class="deep-dive-title">🔬 Deep Dive: Token hijacking przez fake OAuth</div>
+    <p>Discord OAuth2 to legalny protokół pozwalający aplikacjom na dostęp do konta użytkownika za jego zgodą. Scammerzy tworzą złośliwe "aplikacje Discord", które po autoryzacji przez użytkownika otrzymują token z uprawnieniami do wysyłania wiadomości, czytania kanałów, a nawet zarządzania serwerem.</p>
+    <p>Token OAuth jest ważny bezterminowo (do odwołania) i nie wymaga hasła ani 2FA do użycia. Atakujący może używać go miesiącami. <strong>Ochrona:</strong> Ustawienia Discord → Aplikacje → regularnie przeglądaj i odwołuj dostęp aplikacjom, których nie rozpoznajesz lub nie używasz.</p>
+  </div>
+
+  <div class="chapter-nav">
+    <button class="btn btn-outline" onclick="showCh(4)">← Rozdział 4</button>
+    <button class="btn btn-purple" onclick="nextCh(5)">Rozdział 6: Skin trading →</button>
+  </div>
+</div>
+
+<div class="chapter" id="ch-6">
+  <div class="chapter-header">
+    <div class="chapter-badge"><span class="cbadge-num">ROZDZIAŁ 06 / 18</span><span class="tag to">Handel</span><span class="tag tp">OSINT</span></div>
+    <h2 class="chapter-title">💎 Handel skinami — <span class="accent">ryzyka, OSINT i bezpieczne transakcje</span></h2>
+    <div class="chapter-meta"><span class="cmeta">⏱ ~25 min</span><span class="cmeta">📊 Zaawansowany</span></div>
+  </div>
+
+  <div class="content-block">
+    <h3>Ekonomia rynku skinów — dlaczego to tak atrakcyjny cel</h3>
+    <p>Rynek skinów CS2 to jeden z największych nieformalnych rynków wirtualnych dóbr — szacowany na <strong>ponad 1 miliard USD rocznie</strong> w wolumenie transakcji. To stworzyło ekosystem złożonych oszustw.</p>
+    <table>
+      <tr><th>Platforma</th><th>Model</th><th>Ryzyko</th><th>Ochrona</th></tr>
+      <tr><td>Steam Market</td><td>Oficjalny, prowizja 15%</td><td>Niskie</td><td>Wbudowana w platformę</td></tr>
+      <tr><td>Skinport / CS.Money</td><td>Zewnętrzny, niższa prowizja</td><td>Średnie</td><td>Reputacja, czas działania</td></tr>
+      <tr><td>Buff163</td><td>Chiński, P2P</td><td>Średnie</td><td>Escrow platformy</td></tr>
+      <tr><td>Discord/Forum P2P</td><td>Bezpośredni</td><td>Bardzo wysokie</td><td>Brak — tylko zaufanie</td></tr>
+      <tr><td>Nieznane strony</td><td>???</td><td>Krytyczne</td><td>Żadna</td></div></tr>
+    </table>
+  </div>
+
+  <div class="content-block">
+    <h3>Taksonomia scamów skinowych</h3>
+    <div class="card-grid card-grid-2">
+      <div class="mini-card"><div class="mc-icon">🔄</div><h4>Item Switch</h4><p>Scammer dodaje skin do oferty, a tuż przed potwierdzeniem podmienia go na gorszy (podobna nazwa/wygląd). Działa na nieuwagę. <strong>Ochrona:</strong> zawsze weryfikuj wartość Float i Inspect w loupe.</p></div>
+      <div class="mini-card"><div class="mc-icon">💸</div><h4>Overpay Scam</h4><p>Oferuje więcej niż wartość rynkowa "bo pilnie potrzebuje", ale przez zewnętrzną platformę. Platforma jest fałszywa lub w ogóle nie wypłaca. <strong>Ochrona:</strong> tylko oficjalne platformy.</p></div>
+      <div class="mini-card"><div class="mc-icon">🤵</div><h4>Fake Middleman</h4><p>Proponuje "zaufanego pośrednika" (middlemana) — ten jest jego wspólnikiem. Oboje znikają z Twoim skinem. <strong>Ochrona:</strong> używaj tylko oficjalnych systemów escrow platform.</p></div>
+      <div class="mini-card"><div class="mc-icon">🎭</div><h4>Impersonation Scam</h4><p>Ktoś podszywa się pod właściciela skina lub kupca — identyczny nick, avatar, historię. <strong>Ochrona:</strong> weryfikuj SteamID64, nie nick.</p></div>
+      <div class="mini-card"><div class="mc-icon">🔗</div><h4>Phishing Trade Link</h4><p>Link do "bezpiecznej wymiany" prowadzi na stronę kradnącą session cookie. Potem atakujący akceptuje wymianę z Twojego konta. <strong>Ochrona:</strong> Trade Link widoczny tylko po zalogowaniu na oficjalnym Steam.</p></div>
+      <div class="mini-card"><div class="mc-icon">💳</div><h4>Chargeback Fraud</h4><p>Kupuje Twój skin za kartę, a potem robi chargeback (zwrot przez bank) twierdząc, że nie dostał towaru. Tracisz skin i pieniądze. <strong>Ochrona:</strong> nie sprzedawaj za płatności kartą P2P.</p></div>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <h3>OSINT w kontekście handlu — jak weryfikować kontrahenta</h3>
+    <p>Przed każdą transakcją wartą ponad kilkadziesiąt złotych warto wykonać podstawowy <strong>OSINT na profilu kupca</strong>:</p>
+    <div class="steps-list">
+      <div class="step-row"><div class="step-circle">1</div><p><strong>SteamID i wiek konta</strong> — steamid.io lub steamidfinder.com. Konto założone tydzień temu z jedną grą to red flag. Prawdziwy kolekcjoner ma historię.</p></div>
+      <div class="step-row"><div class="step-circle">2</div><p><strong>Steam Rep</strong> — steamrep.com. Baza oznaczonych scammerów i trader banów. Wpisz SteamID64 przed każdą poważną transakcją.</p></div>
+      <div class="step-row"><div class="step-circle">3</div><p><strong>Publiczny inventory</strong> — czy ma inne skiny? Czy historia transakcji jest logiczna? Puste konto z jedną grą szukające rzadkich skinów = podejrzane.</p></div>
+      <div class="step-row"><div class="step-circle">4</div><p><strong>Komentarze na profilu</strong> — prawdziwi gracze mają komentarze od znajomych. Sam siebie chwalący profil lub brak komentarzy — uważaj.</p></div>
+      <div class="step-row"><div class="step-circle">5</div><p><strong>Trade hold</strong> — Steam automatycznie wstrzymuje transakcje na 15 dni jeśli konto nie ma Steam Guard od 7 dni. To ochrona — nie obchodź jej.</p></div>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <h3>Float Value, Pattern i Inspect — identyfikacja skina</h3>
+    <p>Float Value to precyzyjna miara "zużycia" skina — liczba między 0.000000001 a 1. Różne floaty drastycznie wpływają na cenę. Scammerzy handlują skinami o podobnym wyglądzie ale innym floacie.</p>
+    <div class="infobox tech">
+      <div class="infobox-title">🔬 Weryfikacja przez CSFloat / Csgofloat</div>
+      <p>Rozszerzenie CSFloat do Chrome pokazuje Float Value, Pattern Index i Screenshot bezpośrednio na Steam Market i w oknie wymiany. Zawsze weryfikuj Float przed akceptacją handlu — "Factory New" z floatem 0.14 to w rzeczywistości prawie "Minimal Wear".</p>
+    </div>
+  </div>
+
+  <div class="chapter-nav">
+    <button class="btn btn-outline" onclick="showCh(5)">← Rozdział 5</button>
+    <button class="btn btn-purple" onclick="nextCh(6)">Rozdział 7: Malware →</button>
+  </div>
+</div>
+<div class="chapter" id="ch-7">
+  <div class="chapter-header">
+    <div class="chapter-badge"><span class="cbadge-num">ROZDZIAŁ 07 / 18</span><span class="tag tr2">Malware</span><span class="tag tp">Analiza</span></div>
+    <h2 class="chapter-title">🦠 Malware — <span class="accent">analiza techniczna, infostealery i keyloggery</span></h2>
+    <div class="chapter-meta"><span class="cmeta">⏱ ~30 min</span><span class="cmeta">📊 Zaawansowany</span></div>
+  </div>
+
+  <div class="content-block">
+    <h3>Taksonomia malware w ekosystemie gamingowym</h3>
+    <p>Nie każde złośliwe oprogramowanie działa tak samo. Zrozumienie kategorii pozwala lepiej dobrać ochronę i zrozumieć, co tak naprawdę ryzykujesz.</p>
+    <table>
+      <tr><th>Typ</th><th>Cel ataku</th><th>Sposób działania</th><th>Wykrywalność</th></tr>
+      <tr><td>Infostealer</td><td>Dane logowania, cookies, portfele crypto</td><td>Jednorazowy dump i wysyłka</td><td>Niska — szybki, nie persystuje</td></tr>
+      <tr><td>Keylogger</td><td>Wszystko co piszesz</td><td>Hook na klawiaturę, wysyłka logów</td><td>Średnia</td></tr>
+      <tr><td>RAT (Remote Access Trojan)</td><td>Pełna kontrola systemu</td><td>Backdoor, C2 server</td><td>Niska przy dobrej implementacji</td></tr>
+      <tr><td>Clipper</td><td>Adresy portfeli crypto</td><td>Podmiana adresu w schowku</td><td>Bardzo niska</td></tr>
+      <tr><td>Cryptominer</td><td>Moc obliczeniowa GPU/CPU</td><td>Działanie w tle</td><td>Wysoka — widoczny w zasobach</td></tr>
+      <tr><td>Ransomware</td><td>Pliki użytkownika</td><td>Szyfrowanie, żądanie okupu</td><td>Bardzo wysoka — celowo widoczny</td></tr>
+    </table>
+  </div>
+
+  <div class="content-block">
+    <h3>Infostealery — anatomia najpopularniejszego zagrożenia</h3>
+    <p>Infostealery to najszerzej stosowany malware w gamingu. Rodziny takie jak <strong>RedLine, Raccoon Stealer, Vidar, META Stealer</strong> to komercyjne produkty sprzedawane jako MaaS (Malware-as-a-Service) na forach dark web za 100–300 USD/miesiąc.</p>
+    <div class="steps-list">
+      <div class="step-row"><div class="step-circle">1</div><p><strong>Infekcja</strong> — najczęściej przez złośliwy plik .exe, .bat lub .ps1 ukryty jako cheat, trainer, mod lub crack. Coraz częściej przez złośliwe dokumenty Office z makrami lub pliki .lnk.</p></div>
+      <div class="step-row"><div class="step-circle">2</div><p><strong>Zrzut danych</strong> — stealer skanuje system w ciągu sekund: przeglądarka (hasła, cookies, autouzupełnianie, historia), portfele krypto (pliki wallet.dat), Steam (ssfn, loginusers.vdf), Discord (token), pliki konfiguracyjne gier.</p></div>
+      <div class="step-row"><div class="step-circle">3</div><p><strong>Eksfiltracja</strong> — dane wysyłane przez HTTPS do serwera C2 (Command & Control) lub prosto do Telegram bota atakującego. Kompresja i szyfrowanie utrudniają wykrycie przez firewall.</p></div>
+      <div class="step-row"><div class="step-circle">4</div><p><strong>Brak persystencji (opcjonalnie)</strong> — wiele stealerów <em>nie persystuje</em> w systemie. Zrobi swoje i znika, co utrudnia wykrycie i analizę post-factum.</p></div>
+    </div>
+    <div class="code-block" data-lang="paths targeted">
+<code><span class="cm"># Ścieżki najczęściej celowane przez infostealery (Windows)</span>
+
+<span class="cm"># Przeglądarki — Chromium based</span>
+<span class="str">%LOCALAPPDATA%\Google\Chrome\User Data\Default\Login Data</span>
+<span class="str">%LOCALAPPDATA%\Google\Chrome\User Data\Default\Cookies</span>
+<span class="str">%LOCALAPPDATA%\Google\Chrome\User Data\Default\Web Data</span>
+
+<span class="cm"># Steam</span>
+<span class="str">%PROGRAMFILES(X86)%\Steam\config\loginusers.vdf</span>
+<span class="str">%PROGRAMFILES(X86)%\Steam\ssfn*</span>
+
+<span class="cm"># Discord</span>
+<span class="str">%APPDATA%\discord\Local Storage\leveldb\</span>
+
+<span class="cm"># Portfele krypto</span>
+<span class="str">%APPDATA%\Exodus\exodus.wallet\</span>
+<span class="str">%APPDATA%\Electrum\wallets\</span></code>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <h3>Jak się chronić — technicznie</h3>
+    <div class="tool-list">
+      <div class="tool-item"><div class="tool-name">Windows Defender</div><span class="tool-badge tb-free">Wbudowany</span><div class="tool-desc">Regularnie aktualizowany, wykrywa najpopularniejsze stealery. Nie wyłączaj go. Włącz ochronę w czasie rzeczywistym i cloud-based protection.</div></div>
+      <div class="tool-item"><div class="tool-name">Malwarebytes</div><span class="tool-badge tb-free">Darmowy (skan)</span><div class="tool-desc">Doskonały jako uzupełnienie Defendera. Skuteczny przeciwko PUP i adware. Wersja darmowa pozwala na manualne skanowanie.</div></div>
+      <div class="tool-item"><div class="tool-name">VirusTotal</div><span class="tool-badge tb-free">Darmowy</span><div class="tool-desc">Przed uruchomieniem KAŻDEGO pobranego pliku z nieoficjalnego źródła. Skanuje przez 70+ silników. virustotal.com</div></div>
+      <div class="tool-item"><div class="tool-name">Process Monitor</div><span class="tool-badge tb-free">Darmowy (Sysinternals)</span><div class="tool-desc">Zaawansowane monitorowanie procesów Windows. Pozwala zobaczyć co robi każdy program — jakie pliki czyta, z jakimi serwerami się łączy.</div></div>
+    </div>
+    <div class="infobox success">
+      <div class="infobox-title">✅ Dodatkowa warstwa ochrony kont</div>
+      <p>Nawet jeśli stealer skradnie Twoje session cookies, możesz zmniejszyć szkody: <strong>regularnie wylogowuj się</strong> z Steam i Discord (unieważnia cookies), <strong>włącz powiadomienia o logowaniach</strong> z nowych urządzeń, <strong>ustaw alert e-mail</strong> przy zmianach na koncie.</p>
+    </div>
+  </div>
+
+  <div class="chapter-nav">
+    <button class="btn btn-outline" onclick="showCh(6)">← Rozdział 6</button>
+    <button class="btn btn-purple" onclick="nextCh(7)">Rozdział 8: Cheaty →</button>
+  </div>
+</div>
+
+<div class="chapter" id="ch-8">
+  <div class="chapter-header">
+    <div class="chapter-badge"><span class="cbadge-num">ROZDZIAŁ 08 / 18</span><span class="tag tr2">Malware</span><span class="tag to">Supply Chain</span></div>
+    <h2 class="chapter-title">🎮 Cheaty, mody i supply chain attacks — <span class="accent">jak trojan dostaje się do gry</span></h2>
+    <div class="chapter-meta"><span class="cmeta">⏱ ~25 min</span><span class="cmeta">📊 Zaawansowany</span></div>
+  </div>
+
+  <div class="content-block">
+    <h3>Model dystrybucji malware przez cheaty</h3>
+    <p>Cheaty i trainers to <strong>najefektywniejszy wektor dystrybucji malware</strong> w gamingu. Użytkownik sam wyłącza zabezpieczenia, sam pobiera plik i sam go uruchamia z uprawnieniami administratora.</p>
+    <div class="deep-dive">
+      <div class="deep-dive-title">🔬 Dlaczego cheaty "muszą" wyłączyć antywirusa</div>
+      <p>Producenci cheatów często instruują użytkowników do wyłączenia antywirusa "bo wykrywa fałszywe pozytywy". To częściowo prawda — oprogramowanie modyfikujące pamięć gry (DLL injection, memory patching) jest technicznie podobne do malware i może być wykrywane heurystycznie.</p>
+      <p>Przestępcy świetnie to wiedzą. Dystrybuując cheat z ukrytym payloadem, instruują ofiary że "antywirus musi być wyłączony żeby cheat działał". Ofiara <strong>samodzielnie usuwa swoją ochronę</strong>. To inżynieria społeczna połączona z malware.</p>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <h3>Supply Chain Attack — atak na łańcuch dostaw</h3>
+    <p>Zaawansowaną wersją jest <strong>atak na łańcuch dostaw</strong> — kompromitacja popularnej, zaufanej platformy dystrybucji modów, a nie tworzenie złośliwego oprogramowania od zera.</p>
+    <div class="steps-list">
+      <div class="step-row"><div class="step-circle">1</div><p><strong>Cel</strong> — popularna platforma modów lub repozytoria npm/PyPI, z których korzystają projekty gamingowe. Wystarczy zainfekować jeden szeroko pobrany mod.</p></div>
+      <div class="step-row"><div class="step-circle">2</div><p><strong>Techniki</strong> — kompromitacja konta dewelopera (przejęty e-mail lub 2FA), publikacja "aktualizacji" zawierającej malware, typosquatting w nazwie paczki.</p></div>
+      <div class="step-row"><div class="step-circle">3</div><p><strong>Zasięg</strong> — zainfekowany mod pobierany przez tysiące użytkowników zanim zostanie wykryty. Incydent XZ Utils (2024) pokazał, że nawet projekty open source mogą być skompromitowane przez długoterminową infiltrację.</p></div>
+    </div>
+    <div class="infobox warn">
+      <div class="infobox-title">⚠️ Platformy modów — hierarchia zaufania</div>
+      <p><strong>Najwyższe zaufanie:</strong> Steam Workshop (weryfikacja Valve), CurseForge, Modrinth (moderacja). <strong>Średnie:</strong> Nexus Mods (społeczność, ale mniej kontroli). <strong>Niskie:</strong> losowe GitHub repozytoria, fora gier. <strong>Zerowe:</strong> linki z YouTube, Discord DM, strony "mods-free-2024.ru".</p>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <h3>Analiza statyczna pliku przed uruchomieniem</h3>
+    <p>Zanim uruchomisz plik z niepewnego źródła, możesz wykonać podstawową analizę bez narażania systemu:</p>
+    <div class="tool-list">
+      <div class="tool-item"><div class="tool-name">VirusTotal</div><span class="tool-badge tb-free">Darmowy</span><div class="tool-desc">Prześlij plik lub hash SHA256. 70+ silników AV. Uwaga: wynik 0/70 nie gwarantuje bezpieczeństwa — nowe malware jest niykrywalne przez krótki czas.</div></div>
+      <div class="tool-item"><div class="tool-name">Any.run</div><span class="tool-badge tb-free">Darmowy (limit)</span><div class="tool-desc">Interaktywna sandbox — uruchamia plik w izolowanym środowisku i pokazuje jego zachowanie: procesy, połączenia sieciowe, modyfikacje rejestru.</div></div>
+      <div class="tool-item"><div class="tool-name">Joe Sandbox</div><span class="tool-badge tb-free">Darmowy (limit)</span><div class="tool-desc">Zaawansowana sandbox z detalicznym raportem. Pokazuje czy plik próbuje wyłączyć Defendera, tworzy zadania harmonogramu, łączy się z C2.</div></div>
+    </div>
+    <div class="code-block" data-lang="powershell">
+<code><span class="cm"># Sprawdź hash SHA256 pliku przed wysłaniem do VirusTotal</span>
+<span class="fn">Get-FileHash</span> -Path <span class="str">"C:\Downloads\cheat.exe"</span> -Algorithm SHA256
+
+<span class="cm"># Wynik: SHA256: 3A1F2B... — wpisz w VirusTotal</span>
+
+<span class="cm"># Sprawdź certyfikat podpisu cyfrowego (legalny software go ma)</span>
+<span class="fn">Get-AuthenticodeSignature</span> -FilePath <span class="str">"C:\Downloads\cheat.exe"</span>
+
+<span class="cm"># Status: "UnknownError" lub "NotSigned" = brak podpisu = podejrzane</span></code>
+    </div>
+  </div>
+
+  <div class="chapter-nav">
+    <button class="btn btn-outline" onclick="showCh(7)">← Rozdział 7</button>
+    <button class="btn btn-purple" onclick="nextCh(8)">Rozdział 9: Przeglądarka →</button>
+  </div>
+</div>
+
+<div class="chapter" id="ch-9">
+  <div class="chapter-header">
+    <div class="chapter-badge"><span class="cbadge-num">ROZDZIAŁ 09 / 18</span><span class="tag tc">Przeglądarka</span><span class="tag tp">Technicznie</span></div>
+    <h2 class="chapter-title">🌐 Bezpieczeństwo przeglądarki — <span class="accent">rozszerzenia, XSS i izolacja profili</span></h2>
+    <div class="chapter-meta"><span class="cmeta">⏱ ~25 min</span><span class="cmeta">📊 Zaawansowany</span></div>
+  </div>
+
+  <div class="content-block">
+    <h3>Model uprawnień rozszerzeń Chromium</h3>
+    <p>Rozszerzenia do Chrome/Edge/Opera działają w ramach ściśle określonego modelu uprawnień — ale uprawnienia te mogą być <strong>bardzo szerokie</strong>. Przed zainstalowaniem rozszerzenia sprawdź co prosi:</p>
+    <table>
+      <tr><th>Uprawnienie</th><th>Co oznacza</th><th>Ryzyko</th></tr>
+      <tr><td>Read and change all your data on all websites</td><td>Czyta i modyfikuje każdą stronę</td><td>🔴 Krytyczne</td></tr>
+      <tr><td>Read your browsing history</td><td>Dostęp do historii</td><td>🟠 Wysokie</td></tr>
+      <tr><td>Manage your downloads</td><td>Kontrola pobierania plików</td><td>🟠 Wysokie</td></tr>
+      <tr><td>Read and change data on specific sites</td><td>Ograniczony dostęp</td><td>🟡 Średnie</td></tr>
+      <tr><td>Display notifications</td><td>Tylko powiadomienia</td><td>🟢 Niskie</td></tr>
+    </table>
+    <div class="infobox danger">
+      <div class="infobox-title">🚨 Przejęcie rozszerzenia (Extension Hijacking)</div>
+      <p>Popularne, zaufane rozszerzenie może zostać przejęte. Mechanizm: deweloper sprzedaje rozszerzenie, nowy właściciel wysyła aktualizację z malware. Użytkownicy ufają rozszerzeniu bo używają go od lat — aktualizacja instaluje się automatycznie. Dlatego warto ograniczyć liczbę rozszerzeń do minimum.</p>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <h3>XSS — Cross-Site Scripting na forach gamingowych</h3>
+    <p>XSS to podatność webowa pozwalająca na wstrzyknięcie złośliwego JavaScript na stronie. Fora gamingowe, wiki i strony społecznościowe są częstym celem.</p>
+    <div class="steps-list">
+      <div class="step-row"><div class="step-circle">1</div><p><strong>Reflected XSS</strong> — złośliwy skrypt w URL. Ofiara klika link np. <code style="font-family:var(--fm);color:var(--green);font-size:.82rem">forum.com/search?q=&lt;script&gt;steal()&lt;/script&gt;</code> — skrypt wykonuje się w przeglądarce ofiary w kontekście strony forum.</p></div>
+      <div class="step-row"><div class="step-circle">2</div><p><strong>Stored XSS</strong> — groźniejszy. Złośliwy skrypt zapisany w bazie danych forum (np. w nicku lub bio profilu). Każdy, kto zobaczy profil — zostaje zaatakowany.</p></div>
+      <div class="step-row"><div class="step-circle">3</div><p><strong>Skutki</strong> — kradzież session cookies, przekierowanie na phishing, keylogging wszystkiego co piszesz na stronie, modyfikacja wyświetlanej treści.</p></div>
+    </div>
+    <div class="infobox success">
+      <div class="infobox-title">✅ Ochrona przed XSS jako użytkownik</div>
+      <p>uBlock Origin blokuje wiele ataków XSS przez filtrowanie złośliwych skryptów. Włącz CSP (Content Security Policy) awareness — nowoczesne przeglądarki ostrzegają o podejrzanych skryptach. Nie loguj się na konta gamingowe przez fora lub strony trzecie — używaj osobnych sesji przeglądarki.</p>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <h3>Izolacja profili przeglądarki — zaawansowana higiena</h3>
+    <p>Technika dla bardziej zaawansowanych: używaj <strong>osobnych profili przeglądarki</strong> do różnych celów. Kompromitacja jednego profilu nie wpływa na inne.</p>
+    <div class="card-grid">
+      <div class="mini-card"><div class="mc-icon">🎮</div><h4>Profil "Gaming"</h4><p>Tylko Steam, Epic, Riot, Discord. Żadnych innych stron. Minimalne rozszerzenia. Dedykowane do logowania na konta gamingowe.</p></div>
+      <div class="mini-card"><div class="mc-icon">🏦</div><h4>Profil "Bankowość"</h4><p>Tylko bank i płatności. Zero rozszerzeń. Nigdy nie loguj się do banku w profilu "gamingowym".</p></div>
+      <div class="mini-card"><div class="mc-icon">🌐</div><h4>Profil "Przeglądanie"</h4><p>Codzienne przeglądanie, YouTube, social media. Tutaj cookies mogą być zhackowane — bez konsekwencji dla kont gamingowych.</p></div>
+      <div class="mini-card"><div class="mc-icon">🔬</div><h4>Profil "Piaskownica"</h4><p>Do otwierania podejrzanych linków. Żadnych zapisanych haseł, żadnych cookies cennych kont.</p></div>
+    </div>
+  </div>
+
+  <div class="chapter-nav">
+    <button class="btn btn-outline" onclick="showCh(8)">← Rozdział 8</button>
+    <button class="btn btn-purple" onclick="nextCh(9)">Rozdział 10: Płatności →</button>
+  </div>
+</div>
+<div class="chapter" id="ch-10">
+  <div class="chapter-header">
+    <div class="chapter-badge"><span class="cbadge-num">ROZDZIAŁ 10 / 18</span><span class="tag tc">Finanse</span><span class="tag tp">Płatności</span></div>
+    <h2 class="chapter-title">💳 Płatności w grach — <span class="accent">CVV, 3D Secure, tokenizacja i wirtualne karty</span></h2>
+    <div class="chapter-meta"><span class="cmeta">⏱ ~25 min</span><span class="cmeta">📊 Zaawansowany</span></div>
+  </div>
+
+  <div class="content-block">
+    <h3>Jak działa transakcja kartą — od środka</h3>
+    <p>Zrozumienie przepływu płatności pomaga pojąć, gdzie dane mogą wyciec i jak się chronić.</p>
+    <div class="steps-list">
+      <div class="step-row"><div class="step-circle">1</div><p><strong>Authorization Request</strong> — sklep wysyła do bramki płatniczej: PAN (numer karty), datę ważności, CVV2, kwotę. Bramka przekazuje do sieci kartowej (Visa/Mastercard).</p></div>
+      <div class="step-row"><div class="step-circle">2</div><p><strong>Issuer Authorization</strong> — bank wydający kartę weryfikuje: czy karta istnieje, czy nie jest zablokowana, czy jest wystarczające saldo/limit, czy CVV2 się zgadza.</p></div>
+      <div class="step-row"><div class="step-circle">3</div><p><strong>Response</strong> — bank zwraca kod autoryzacji (approve) lub odrzucenia (decline). Przy 3D Secure — dodatkowy krok weryfikacji.</p></div>
+      <div class="step-row"><div class="step-circle">4</div><p><strong>Settlement</strong> — rzeczywisty transfer pieniędzy następuje później (T+1/T+2), nie w momencie autoryzacji.</p></div>
+    </div>
+    <div class="infobox tech">
+      <div class="infobox-title">🔬 CVV2 vs CVV</div>
+      <p><strong>CVV</strong> (Card Verification Value) to 3-cyfrowy kod zakodowany na pasku magnetycznym. <strong>CVV2</strong> to ten sam koncept, ale dla transakcji card-not-present (online) — wydrukowany na karcie. Są różne wartości. Sklep może przechowywać numer karty i datę ważności, ale zgodnie z PCI DSS <strong>nigdy nie może przechowywać CVV2</strong>. Dlatego zawsze musisz go wpisywać — jeśli sklep go "pamięta", łamie standardy bezpieczeństwa.</p>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <h3>3D Secure — EMV 3DS 2.0</h3>
+    <p>3D Secure (Verified by Visa, Mastercard SecureCode) to protokół dodatkowej weryfikacji przy płatnościach online. Wersja 2.0 jest znacznie wygodniejsza niż oryginalna — wykorzystuje analizę ryzyka zamiast zawsze pytać o hasło.</p>
+    <table>
+      <tr><th>Cecha</th><th>3DS 1.0 (stary)</th><th>3DS 2.0 (nowy)</th></tr>
+      <tr><td>Weryfikacja</td><td>Zawsze hasło statyczne</td><td>Risk-based — często bez pytania</td></tr>
+      <tr><td>Mobile</td><td>Słaba obsługa</td><td>Natywna obsługa, biometria</td></tr>
+      <tr><td>Odpowiedzialność</td><td>Przeniesiona na bank</td><td>Przeniesiona na bank</td></tr>
+      <tr><td>Framing</td><td>iFrame na stronie sklepu</td><td>Natywny SDK / RedirectURL</td></tr>
+    </table>
+    <p>Kluczowy efekt 3DS: gdy transakcja przejdzie weryfikację 3DS, <strong>odpowiedzialność za oszustwo przenosi się z posiadacza karty na bank</strong> (liability shift). To ochrona dla Ciebie.</p>
+  </div>
+
+  <div class="content-block">
+    <h3>Tokenizacja i wirtualne karty</h3>
+    <p>Tokenizacja zastępuje prawdziwy numer karty jednorazowym lub ograniczonym "tokenem". Sklep przechowuje token — nawet jeśli baza danych wycieknie, token jest bezużyteczny bez klucza tokenizacji.</p>
+    <div class="card-grid card-grid-2">
+      <div class="mini-card"><div class="mc-icon">📱</div><h4>Apple Pay / Google Pay</h4><p>Generuje Device Account Number (DAN) — unikalny dla każdego urządzenia. Prawdziwy numer karty nigdy nie trafia do sprzedawcy. Każda transakcja ma unikalny kod dynamiczny.</p></div>
+      <div class="mini-card"><div class="mc-icon">🔵</div><h4>Revolut / Privacy.com</h4><p>Wirtualne karty jednorazowe lub z limitem. Możesz stworzyć kartę na konkretny sklep z limitem 50 zł — nawet przy wycieku szkody są minimalne.</p></div>
+    </div>
+    <div class="infobox success">
+      <div class="infobox-title">✅ Rekomendacja dla graczy</div>
+      <p>Kup do gier dedykowaną kartę prepaid lub wirtualną Revolut z miesięcznym doładowaniem. Ustaw powiadomienia o każdej transakcji. Nigdy nie używaj karty debetowej bezpośrednio podpiętej do głównego konta z oszczędnościami.</p>
+    </div>
+  </div>
+
+  <div class="chapter-nav">
+    <button class="btn btn-outline" onclick="showCh(9)">← Rozdział 9</button>
+    <button class="btn btn-purple" onclick="nextCh(10)">Rozdział 11: Hardening konta →</button>
+  </div>
+</div>
+
+<div class="chapter" id="ch-11">
+  <div class="chapter-header">
+    <div class="chapter-badge"><span class="cbadge-num">ROZDZIAŁ 11 / 18</span><span class="tag tg">Ochrona</span><span class="tag tp">Hardening</span></div>
+    <h2 class="chapter-title">🔒 Hardening konta gracza — <span class="accent">kompleksowe utwardzenie bezpieczeństwa</span></h2>
+    <div class="chapter-meta"><span class="cmeta">⏱ ~25 min</span><span class="cmeta">📊 Zaawansowany</span></div>
+  </div>
+
+  <div class="content-block">
+    <h3>Koncepcja defense in depth</h3>
+    <p>Defense in depth (obrona warstwowa) to zasada bezpieczeństwa zakładająca, że <strong>żadne pojedyncze zabezpieczenie nie jest wystarczające</strong>. Każda warstwa niezależnie ogranicza ryzyko — jeśli jedna zawiedzie, kolejna zatrzymuje atakującego.</p>
+    <div class="steps-list">
+      <div class="step-row"><div class="step-circle">L1</div><p><strong>Silne, unikalne hasło</strong> — chroni przed credential stuffing i brute force. Menedżer haseł jako standard.</p></div>
+      <div class="step-row"><div class="step-circle">L2</div><p><strong>2FA (TOTP lub FIDO2)</strong> — chroni nawet gdy hasło wycieknie. FIDO2 chroni dodatkowo przed phishingiem i AiTM.</p></div>
+      <div class="step-row"><div class="step-circle">L3</div><p><strong>Zabezpieczony e-mail</strong> — osobny e-mail do gier, z własnym silnym hasłem i 2FA. E-mail to "master key" do resetowania haseł.</p></div>
+      <div class="step-row"><div class="step-circle">L4</div><p><strong>Aktywne sesje</strong> — regularne przeglądanie i wylogowywanie nieznanych urządzeń. Steam, Discord, Epic mają tę funkcję w ustawieniach.</p></div>
+      <div class="step-row"><div class="step-circle">L5</div><p><strong>Powiadomienia o aktywności</strong> — e-mail lub push przy logowaniu z nowego urządzenia, zmianach hasła, transakcjach.</p></div>
+      <div class="step-row"><div class="step-circle">L6</div><p><strong>Ograniczenia API/aplikacji</strong> — przegląd autoryzowanych aplikacji Discord/Steam i odwołanie nieużywanych tokenów.</p></div>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <h3>Konfiguracja Steam — szczegółowy hardening</h3>
+    <div class="tool-list">
+      <div class="tool-item"><div class="tool-name">Steam Guard Mobile</div><span class="tool-badge tb-free">Wymagany</span><div class="tool-desc">Ustawienia → Bezpieczeństwo konta → Steam Guard. Włącz Mobile Authenticator zamiast e-mail. Daje dostęp do kodów zapasowych i zarządzania urządzeniami.</div></div>
+      <div class="tool-item"><div class="tool-name">Trade Hold (15 dni)</div><span class="tool-badge tb-free">Automatyczny</span><div class="tool-desc">Bez Steam Guard nowe urządzenia mają 15-dniowy trade hold. Nigdy nie wyłączaj — to ochrona przed kradzieżą inventory po przejęciu konta.</div></div>
+      <div class="tool-item"><div class="tool-name">Aktywne sesje</div><span class="tool-badge tb-free">Sprawdzaj regularnie</span><div class="tool-desc">Ustawienia → Bezpieczeństwo → Zarządzaj autoryzowanymi urządzeniami. Wyloguj wszystkie urządzenia których nie rozpoznajesz.</div></div>
+      <div class="tool-item"><div class="tool-name">Prywatność profilu</div><span class="tool-badge tb-free">Opcjonalny</span><div class="tool-desc">Ustawienia → Prywatność → ustaw inventory, gry i przyjaciół na "Tylko ja" lub "Tylko znajomi". Zmniejsza surface area dla OSINT.</div></div>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <h3>Konfiguracja Discord — szczegółowy hardening</h3>
+    <div class="tool-list">
+      <div class="tool-item"><div class="tool-name">2FA (TOTP)</div><span class="tool-badge tb-free">Priorytet</span><div class="tool-desc">Ustawienia → Moje konto → Uwierzytelnianie dwuskładnikowe. Użyj Authy lub Bitwarden TOTP. Zapisz kody zapasowe offline.</div></div>
+      <div class="tool-item"><div class="tool-name">Blokada DM</div><span class="tool-badge tb-free">Zalecane</span><div class="tool-desc">Ustawienia → Prywatność i bezpieczeństwo → wyłącz "Zezwalaj na bezpośrednie wiadomości od członków serwera". Blokuje masę phishingu.</div></div>
+      <div class="tool-item"><div class="tool-name">Autoryzowane aplikacje</div><span class="tool-badge tb-free">Regularnie</span><div class="tool-desc">Ustawienia → Autoryzowane aplikacje → przejrzyj i odwołaj dostęp aplikacjom, których nie używasz. Token OAuth jest ważny do odwołania.</div></div>
+      <div class="tool-item"><div class="tool-name">Safe Messaging Filter</div><span class="tool-badge tb-free">Zalecane</span><div class="tool-desc">Ustawienia → Prywatność → włącz filtrowanie DM. Discord skanuje wiadomości od nieznajomych pod kątem złośliwych linków.</div></div>
+    </div>
+  </div>
+
+  <div class="chapter-nav">
+    <button class="btn btn-outline" onclick="showCh(10)">← Rozdział 10</button>
+    <button class="btn btn-purple" onclick="nextCh(11)">Rozdział 12: OSINT →</button>
+  </div>
+</div>
+
+<div class="chapter" id="ch-12">
+  <div class="chapter-header">
+    <div class="chapter-badge"><span class="cbadge-num">ROZDZIAŁ 12 / 18</span><span class="tag tp">OSINT</span><span class="tag tc">Prywatność</span></div>
+    <h2 class="chapter-title">🔍 OSINT i ochrona prywatności — <span class="accent">jak atakujący Cię profiluje i jak to utrudnić</span></h2>
+    <div class="chapter-meta"><span class="cmeta">⏱ ~25 min</span><span class="cmeta">📊 Zaawansowany</span></div>
+  </div>
+
+  <div class="content-block">
+    <h3>OSINT z perspektywy atakującego</h3>
+    <p>OSINT (Open Source Intelligence) to zbieranie informacji wyłącznie z publicznie dostępnych źródeł. Atakujący używają go do profilowania celu przed atakiem — im więcej wiedzą, tym bardziej spersonalizowany i skuteczny atak.</p>
+    <div class="steps-list">
+      <div class="step-row"><div class="step-circle">1</div><p><strong>Nick jako punkt startowy</strong> — jeśli używasz tego samego nicku na Steam, Reddit, Twitterze i Twitchu — atakujący łatwo łączy wszystkie profile i zbiera o Tobie kompleksowe informacje.</p></div>
+      <div class="step-row"><div class="step-circle">2</div><p><strong>Steam Community</strong> — publiczne inventory (wartość skinów), lista gier (godziny, rangi), komentarze (historia, relacje), lokalizacja (jeśli ustawiona), prawdziwe imię (jeśli podane).</p></div>
+      <div class="step-row"><div class="step-circle">3</div><p><strong>Wycieki danych</strong> — haveibeenpwned.com, DeHashed, Snusbase. Atakujący szuka adresu e-mail, starych haseł (credential stuffing), adresu fizycznego z wycieków sklepów.</p></div>
+      <div class="step-row"><div class="step-circle">4</div><p><strong>Social media cross-reference</strong> — awatar z gry na Twitterze → odwrotne wyszukiwanie obrazu → inne profile → prawdziwe imię, zdjęcia, szkoła, lokalizacja.</p></div>
+    </div>
+    <div class="code-block" data-lang="osint tools">
+<code><span class="cm"># Narzędzia OSINT używane przez atakujących (i badaczy bezpieczeństwa)</span>
+
+Sherlock       <span class="cm">— sprawdza nick na 300+ platformach jednocześnie</span>
+Maltego        <span class="cm">— graficzna mapa powiązań między danymi</span>
+theHarvester   <span class="cm">— zbieranie e-maili, domen, IP</span>
+SpiderFoot     <span class="cm">— automatyczny OSINT framework</span>
+Google Dorks   <span class="cm">— zaawansowane operatory wyszukiwarki</span>
+
+<span class="cm"># Przykładowy Google Dork szukający Twoich danych:</span>
+<span class="str">"twójnick" site:pastebin.com</span>   <span class="cm">← szuka nicku w wyciekach</span>
+<span class="str">"twójnick" filetype:txt</span>         <span class="cm">← pliki tekstowe z wycieków</span></code>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <h3>Minimalizacja cyfrowego śladu — praktyczny przewodnik</h3>
+    <div class="card-grid card-grid-2">
+      <div class="mini-card"><div class="mc-icon">🎭</div><h4>Osobne nicke</h4><p>Używaj różnych, niezwiązanych ze sobą nicków na różnych platformach. Generator: generuj losowe nicki bez osobistych odniesień.</p></div>
+      <div class="mini-card"><div class="mc-icon">📧</div><h4>Dedykowany e-mail do gier</h4><p>Osobna skrzynka tylko do rejestracji w grach. Nie twój "prywatny" adres, nie adres z imieniem i nazwiskiem.</p></div>
+      <div class="mini-card"><div class="mc-icon">🖼️</div><h4>Awatar nie z Twojego zdjęcia</h4><p>Unikalny awatar generowany losowo lub rysowany. Odwrotne wyszukiwanie zdjęcia z Twojej twarzy może ujawnić wszystkie profile.</p></div>
+      <div class="mini-card"><div class="mc-icon">🔒</div><h4>Prywatne profile</h4><p>Steam inventory prywatne (opcjonalnie). Discord — brak serwerów publicznych w profilu. Twitch — nie pokazuj realnych danych w streamie.</p></div>
+    </div>
+  </div>
+
+  <div class="deep-dive">
+    <div class="deep-dive-title">🔬 Deep Dive: Doxing — jak przebiega i jak się chronić</div>
+    <p>Doxing to zebranie i opublikowanie prywatnych informacji o osobie bez jej zgody — adresu, numeru telefonu, miejsca pracy/nauki, zdjęć. W gamingu najczęściej następuje po konflikcie (ranked, stream).</p>
+    <p><strong>Typowy przepływ doxingu:</strong> nick → powiązane profile → e-mail z profilu/forum → wyszukiwanie e-maila w wyciekach → adres z wycieku lub social media → weryfikacja przez White Pages/Google Maps.</p>
+    <p><strong>Ochrona reaktywna:</strong> Jeśli Twoje dane już są online, możesz złożyć żądania usunięcia do data broker serwisów (Spokeo, Whitepages, BeenVerified). W UE pomaga RODO — prawo do bycia zapomnianym. Usługa DeleteMe automatyzuje ten proces.</p>
+  </div>
+
+  <div class="chapter-nav">
+    <button class="btn btn-outline" onclick="showCh(11)">← Rozdział 11</button>
+    <button class="btn btn-purple" onclick="nextCh(12)">Rozdział 13: Fałszywe sklepy →</button>
+  </div>
+</div>
+<div class="chapter" id="ch-13">
+  <div class="chapter-header">
+    <div class="chapter-badge"><span class="cbadge-num">ROZDZIAŁ 13 / 18</span><span class="tag to">Sklepy</span><span class="tag tp">Analiza URL</span></div>
+    <h2 class="chapter-title">🛒 Fałszywe sklepy — <span class="accent">analiza URL, certyfikatów i sygnałów ostrzegawczych</span></h2>
+    <div class="chapter-meta"><span class="cmeta">⏱ ~20 min</span><span class="cmeta">📊 Zaawansowany</span></div>
+  </div>
+  <div class="content-block">
+    <h3>Anatomy fałszywego sklepu</h3>
+    <p>Fałszywe sklepy gamingowe mają charakterystyczną strukturę — gdy ją znasz, rozpoznasz je zanim stracisz pieniądze.</p>
+    <table>
+      <tr><th>Element</th><th>Legalny sklep</th><th>Fałszywy sklep</th></tr>
+      <tr><td>Domena</td><td>Zarejestrowana latami temu</td><td>Zarejestrowana tygodnie temu</td></tr>
+      <tr><td>Ceny</td><td>Rynkowe lub -10/20%</td><td>-50% do -90% "wyprzedaż"</td></tr>
+      <tr><td>Płatności</td><td>Karta, PayPal, BLIK</td><td>Tylko krypto, przelew, Paysafecard</td></tr>
+      <tr><td>Dane spółki</td><td>Widoczne, weryfikowalne w KRS</td><td>Brak lub fałszywe</td></tr>
+      <tr><td>Regulamin</td><td>Szczegółowy, konkretna jurysdykcja</td><td>Kopiuj-wklej, błędy, brak danych</td></tr>
+    </table>
+  </div>
+  <div class="content-block">
+    <h3>Techniczna weryfikacja podejrzanej domeny</h3>
+    <div class="steps-list">
+      <div class="step-row"><div class="step-circle">1</div><p><strong>whois lookup</strong> — who.is lub whois.domaintools.com. Sprawdź datę rejestracji. Domena sprzed tygodnia z ukrytymi danymi właściciela = red flag.</p></div>
+      <div class="step-row"><div class="step-circle">2</div><p><strong>SSL certyfikat</strong> — kliknij kłódkę. Let's Encrypt (darmowy) może mieć każdy — certyfikat nie weryfikuje tożsamości firmy. Tylko certyfikaty EV (Extended Validation) potwierdzają prawdziwą firmę.</p></div>
+      <div class="step-row"><div class="step-circle">3</div><p><strong>Google Safe Browsing</strong> — transparencyreport.google.com/safe-browsing — sprawdź czy URL nie jest na listach phishingowych.</p></div>
+      <div class="step-row"><div class="step-circle">4</div><p><strong>Wayback Machine</strong> — web.archive.org. Prawdziwy sklep ma lata archiwum. Fałszywy — kilka tygodni lub brak.</p></div>
+      <div class="step-row"><div class="step-circle">5</div><p><strong>KRS / CEIDG</strong> — jeśli podają polską firmę, zweryfikuj NIP na biznes.gov.pl. Wiele fałszywych sklepów podaje zmyślone dane spółki.</p></div>
+    </div>
+    <div class="code-block" data-lang="bash">
+<code><span class="cm"># Szybka weryfikacja domeny (Linux/Mac)</span>
+
+<span class="cm"># 1. Data rejestracji</span>
+<span class="fn">whois</span> sklep-z-grami.pl | <span class="fn">grep</span> -i "created\|registered"
+
+<span class="cm"># 2. Certyfikat SSL</span>
+<span class="fn">echo</span> | <span class="fn">openssl s_client</span> -connect sklep-z-grami.pl:<span class="num">443</span> 2>/dev/null \
+  | <span class="fn">openssl x509</span> -noout -issuer -dates
+
+<span class="cm"># 3. Widoczność w Google</span>
+<span class="cm"># Wpisz: site:sklep-z-grami.pl</span>
+<span class="cm"># Brak wyników = świeża domena = podejrzane</span></code>
+    </div>
+  </div>
+  <div class="content-block">
+    <h3>Chargeback — mechanizm odzyskiwania pieniędzy</h3>
+    <p>Chargeback to procedura przez bank pozwalająca cofnąć transakcję kartą gdy towar nie dotarł lub usługa nie została dostarczona. Działa wyłącznie dla płatności kartą — krypto i przelewy bankowe nie mają tej ochrony, dlatego fałszywe sklepy preferują właśnie te metody.</p>
+    <div class="steps-list">
+      <div class="step-row"><div class="step-circle">1</div><p>Zadzwoń do banku lub złóż reklamację w aplikacji — <strong>jak najszybciej</strong>, zwykle limit to 120 dni od transakcji.</p></div>
+      <div class="step-row"><div class="step-circle">2</div><p>Podaj numer transakcji, kwotę, datę i powód: "towar nie dostarczony". Dołącz screenshoty zamówienia i braku dostawy.</p></div>
+      <div class="step-row"><div class="step-circle">3</div><p>Bank tymczasowo zwraca środki i wszczyna spór z bankiem sprzedawcy. Efekt po 30–90 dniach.</p></div>
+    </div>
+  </div>
+  <div class="chapter-nav">
+    <button class="btn btn-outline" onclick="showCh(12)">← Rozdział 12</button>
+    <button class="btn btn-purple" onclick="nextCh(13)">Rozdział 14: Szyfrowanie E2E →</button>
+  </div>
+</div>
+
+<div class="chapter" id="ch-14">
+  <div class="chapter-header">
+    <div class="chapter-badge"><span class="cbadge-num">ROZDZIAŁ 14 / 18</span><span class="tag tc">Komunikacja</span><span class="tag tp">Kryptografia</span></div>
+    <h2 class="chapter-title">🔐 Bezpieczna komunikacja — <span class="accent">szyfrowanie E2E, metadane i VoIP</span></h2>
+    <div class="chapter-meta"><span class="cmeta">⏱ ~20 min</span><span class="cmeta">📊 Zaawansowany</span></div>
+  </div>
+  <div class="content-block">
+    <h3>End-to-End Encryption — jak działa</h3>
+    <p>E2E (end-to-end encryption) oznacza, że wiadomość jest szyfrowana na urządzeniu nadawcy i odszyfrowana dopiero na urządzeniu odbiorcy. Serwer pośredniczący nie widzi treści.</p>
+    <div class="steps-list">
+      <div class="step-row"><div class="step-circle">1</div><p><strong>Para kluczy</strong> — każdy użytkownik ma klucz publiczny (udostępniony wszystkim) i prywatny (tajny, tylko na urządzeniu). Wiadomość zaszyfrowana kluczem publicznym odbiorcy może odszyfrować tylko jego klucz prywatny.</p></div>
+      <div class="step-row"><div class="step-circle">2</div><p><strong>Signal Protocol</strong> — najsilniejszy protokół E2E, używany przez Signal i WhatsApp. Każda wiadomość ma unikalny klucz sesji — kompromitacja jednej nie ujawnia pozostałych (forward secrecy).</p></div>
+      <div class="step-row"><div class="step-circle">3</div><p><strong>Discord — brak E2E</strong> — Discord nie implementuje E2E. Treść wiadomości jest widoczna dla Discord Inc. Dlatego Discord może moderować treści i reagować na zgłoszenia.</p></div>
+    </div>
+    <table>
+      <tr><th>Komunikator</th><th>E2E domyślnie</th><th>Protokół</th></tr>
+      <tr><td>Signal</td><td>✅ Zawsze</td><td>Signal Protocol</td></tr>
+      <tr><td>WhatsApp</td><td>✅ Tak</td><td>Signal Protocol</td></tr>
+      <tr><td>Telegram</td><td>⚠️ Tylko Secret Chat</td><td>MTProto</td></tr>
+      <tr><td>Discord</td><td>❌ Brak</td><td>Szyfrowanie transportowe</td></tr>
+    </table>
+  </div>
+  <div class="content-block">
+    <h3>Metadane i WebRTC leak</h3>
+    <p>Nawet przy E2E serwer widzi <strong>metadane</strong> — kto do kogo pisze, kiedy, jak często. WebRTC (technologia czatu głosowego w przeglądarce) może ujawniać prawdziwy adres IP nawet przy aktywnym VPN.</p>
+    <div class="code-block" data-lang="browser">
+<code><span class="cm">// Sprawdź wyciek WebRTC: browserleaks.com/webrtc</span>
+
+<span class="cm">// Ochrona Firefox:</span>
+<span class="cm">// about:config → media.peerconnection.enabled = false</span>
+
+<span class="cm">// Ochrona Chrome/Edge:</span>
+<span class="cm">// uBlock Origin → Opcje → Prywatność</span>
+<span class="cm">// → "Zapobiegaj wyciekom WebRTC" ✓</span></code>
+    </div>
+    <div class="infobox tech">
+      <div class="infobox-title">🔬 Izolacja profili przeglądarki</div>
+      <p>Zaawansowana higiena: osobny profil Chrome/Firefox wyłącznie do kont gamingowych. Kompromitacja profilu do "codziennego przeglądania" (złośliwe rozszerzenie, XSS) nie wpłynie na konta Steam/Epic/Discord izolowane w osobnym profilu.</p>
+    </div>
+  </div>
+  <div class="chapter-nav">
+    <button class="btn btn-outline" onclick="showCh(13)">← Rozdział 13</button>
+    <button class="btn btn-purple" onclick="nextCh(14)">Rozdział 15: Prawo →</button>
+  </div>
+</div>
+
+<div class="chapter" id="ch-15">
+  <div class="chapter-header">
+    <div class="chapter-badge"><span class="cbadge-num">ROZDZIAŁ 15 / 18</span><span class="tag tc">Online</span><span class="tag tp">Prawo</span></div>
+    <h2 class="chapter-title">⚖️ Cyberprzemoc — <span class="accent">aspekty prawne, RODO i odpowiedzialność karna w Polsce</span></h2>
+    <div class="chapter-meta"><span class="cmeta">⏱ ~20 min</span><span class="cmeta">📊 Średnio-zaawansowany</span></div>
+  </div>
+  <div class="content-block">
+    <h3>Cyberprzestępstwa a Kodeks Karny RP</h3>
+    <p>Wiele zachowań w środowisku gamingowym, które wydają się "normalne" lub "tylko internetowe", jest przestępstwem w świetle polskiego prawa.</p>
+    <table>
+      <tr><th>Czyn</th><th>Przepis KK</th><th>Zagrożenie</th></tr>
+      <tr><td>Nieautoryzowany dostęp do konta</td><td>Art. 267 §1</td><td>Do 2 lat pozbawienia wolności</td></tr>
+      <tr><td>Phishing / wyłudzenie danych</td><td>Art. 287 §1</td><td>Do 5 lat</td></tr>
+      <tr><td>Groźby karalne online</td><td>Art. 190 §1</td><td>Do 2 lat</td></tr>
+      <tr><td>Stalking / nękanie</td><td>Art. 190a §1</td><td>Do 3 lat</td></tr>
+      <tr><td>Doxing (naruszenie prywatności)</td><td>Art. 190a §2 + RODO</td><td>Do 3 lat + kary administracyjne</td></tr>
+      <tr><td>Oszustwo (scam)</td><td>Art. 286 §1</td><td>Do 8 lat</td></tr>
+    </table>
+  </div>
+  <div class="content-block">
+    <h3>RODO — Twoje prawa jako gracza</h3>
+    <div class="card-grid card-grid-2">
+      <div class="mini-card"><div class="mc-icon">📋</div><h4>Prawo dostępu (Art. 15)</h4><p>Możesz zażądać od Steam, Epic, Discord kopii wszystkich Twoich danych. Mają 30 dni na odpowiedź.</p></div>
+      <div class="mini-card"><div class="mc-icon">🗑️</div><h4>Prawo do usunięcia (Art. 17)</h4><p>"Prawo do bycia zapomnianym" — możesz żądać usunięcia danych. Ograniczenie: aktywne konto jest wyjątkiem.</p></div>
+      <div class="mini-card"><div class="mc-icon">📤</div><h4>Prawo do przenoszenia (Art. 20)</h4><p>Możesz zażądać danych w formacie maszynowym (JSON/CSV) — do przeniesienia na inną platformę.</p></div>
+      <div class="mini-card"><div class="mc-icon">🚫</div><h4>Prawo sprzeciwu (Art. 21)</h4><p>Możesz sprzeciwić się przetwarzaniu danych w celach marketingowych lub profilowania.</p></div>
+    </div>
+  </div>
+  <div class="content-block">
+    <h3>Gdzie zgłaszać — mapa instytucji w Polsce</h3>
+    <div class="tool-list">
+      <div class="tool-item"><div class="tool-name">CERT Polska</div><span class="tool-badge tb-free">incydent.cert.pl</span><div class="tool-desc">Zgłoszenie phishingu, malware, złośliwych stron. CERT może podjąć działania wobec infrastruktury atakujących.</div></div>
+      <div class="tool-item"><div class="tool-name">UODO</div><span class="tool-badge tb-free">uodo.gov.pl</span><div class="tool-desc">Urząd Ochrony Danych Osobowych. Zgłoś naruszenie RODO przez platformę — np. wyciek bez powiadomienia w 72h.</div></div>
+      <div class="tool-item"><div class="tool-name">Policja</div><span class="tool-badge tb-free">gov.pl</span><div class="tool-desc">Zawiadomienie o przestępstwie online (phishing, scam, hacking). Wydział ds. Cyberprzestępczości KSP.</div></div>
+      <div class="tool-item"><div class="tool-name">UOKiK</div><span class="tool-badge tb-free">uokik.gov.pl</span><div class="tool-desc">Zgłoś nieuczciwe praktyki sklepów online — fałszywe opisy, brak zwrotów, nieuczciwe warunki.</div></div>
+    </div>
+  </div>
+  <div class="chapter-nav">
+    <button class="btn btn-outline" onclick="showCh(14)">← Rozdział 14</button>
+    <button class="btn btn-purple" onclick="nextCh(15)">Rozdział 16: Social engineering →</button>
+  </div>
+</div>
+<div class="chapter" id="ch-16">
+  <div class="chapter-header">
+    <div class="chapter-badge"><span class="cbadge-num">ROZDZIAŁ 16 / 18</span><span class="tag tr2">Zaawansowany</span><span class="tag tp">Psychologia</span></div>
+    <h2 class="chapter-title">🧠 Social engineering — <span class="accent">psychologia manipulacji, pretexting i zasady Cialdiniego</span></h2>
+    <div class="chapter-meta"><span class="cmeta">⏱ ~25 min</span><span class="cmeta">📊 Zaawansowany</span></div>
+  </div>
+  <div class="content-block">
+    <h3>6 zasad wpływu Cialdiniego w atakach na graczy</h3>
+    <p>Robert Cialdini opisał sześć fundamentalnych zasad, które atakujący świadomie lub intuicyjnie wykorzystują. Znajomość ich to pierwsza linia obrony.</p>
+    <div class="card-grid card-grid-2">
+      <div class="mini-card"><div class="mc-icon">👥</div><h4>Społeczny dowód słuszności</h4><p>"10 000 graczy już odebrało nagrody!" — fałszywe liczniki i opinie budują wrażenie masowości i normalności działania.</p></div>
+      <div class="mini-card"><div class="mc-icon">🎭</div><h4>Autorytet</h4><p>Podszywanie się pod moderatora Steam, pracownika Epic, admina serwera. Tytuły wywołują bezwarunkowe posłuszeństwo.</p></div>
+      <div class="mini-card"><div class="mc-icon">⏰</div><h4>Niedobór i pilność</h4><p>"Oferta tylko przez 10 minut" — sztuczna rzadkość wywołuje FOMO i blokuje krytyczne myślenie.</p></div>
+      <div class="mini-card"><div class="mc-icon">❤️</div><h4>Sympatia</h4><p>Atakujący spędza tygodnie budując relację — grając razem, pomagając — zanim złoży właściwą prośbę.</p></div>
+      <div class="mini-card"><div class="mc-icon">🤝</div><h4>Wzajemność</h4><p>"Dam ci darmowego skina" — po prezencie psychologicznie czujesz zobowiązanie do odwzajemnienia, nawet gdy jest nieadekwatne.</p></div>
+      <div class="mini-card"><div class="mc-icon">✍️</div><h4>Zaangażowanie i konsekwencja</h4><p>Małe "tak" prowadzi do większego. "Pożycz mi jeden przedmiot?" → kolejny → konto. Każde "tak" buduje precedens.</p></div>
+    </div>
+  </div>
+  <div class="content-block">
+    <h3>Pretexting — budowanie wiarygodnej historii</h3>
+    <p>Pretexting to tworzenie fikcyjnego, ale spójnego scenariusza uzasadniającego podejrzaną prośbę. Różni się od zwykłego kłamstwa — atakujący buduje całą narrację.</p>
+    <div class="example-box">
+      <div class="ex-label">📋 Przykład pretextingu — "cooldown trade"</div>
+      <p><em>"Hej, gramy razem od miesiąca, wiesz że jestem uczciwy. Mój brat chce mi dać konto z drogimi skinami ale mam trade cooldown przez 15 dni. Czy możesz tymczasowo przechować skiny? Zostawię ci coś jako zastaw."</em></p>
+      <p>Ta historia jest spójna i wykorzystuje wcześniej zbudaną relację. "Zastaw" jest celowo wyceniony niżej niż skiny — bo atakujący nigdy nie wróci po odbiór.</p>
+    </div>
+    <div class="deep-dive">
+      <div class="deep-dive-title">🔬 Technika "foot-in-the-door"</div>
+      <p>Zacznij od małej prośby, którą trudno odrzucić, potem eskaluj. "Czy możesz mi pożyczyć konto na 10 minut żebym zobaczył skina?" — wydaje się niegroźne. Atakujący w tym czasie dodaje swój e-mail do konta lub dokonuje transakcji inventory.</p>
+      <p><strong>Zasada bezwzględna:</strong> Nigdy nie pożyczaj kont gamingowych — nikomu, nigdy, pod żadnym pretekstem. Nie istnieje legalny powód, dla którego ktoś musiałby zalogować się na Twoje konto.</p>
+    </div>
+  </div>
+  <div class="content-block">
+    <h3>Obrona — model STOP-THINK-ACT</h3>
+    <div class="steps-list">
+      <div class="step-row"><div class="step-circle">S</div><p><strong>STOP</strong> — gdy czujesz presję, emocje lub podekscytowanie — zatrzymaj się. Odejdź od komputera. Żadna decyzja w gamingu nie wymaga odpowiedzi w ciągu minut.</p></div>
+      <div class="step-row"><div class="step-circle">T</div><p><strong>THINK</strong> — zadaj pytania: Czy ta osoba naprawdę potrzebuje moich danych/konta? Czy istnieje oficjalna ścieżka weryfikacji? Co najgorszego się stanie jeśli odmówię?</p></div>
+      <div class="step-row"><div class="step-circle">A</div><p><strong>ACT</strong> — weryfikuj niezależnie. "Moderator Steam" przez Discord? Wejdź bezpośrednio na Steam i sprawdź powiadomienia. Brak powiadomień = scam. Odmawiaj podejrzanych próśb bez wyjaśnień.</p></div>
+    </div>
+  </div>
+  <div class="chapter-nav">
+    <button class="btn btn-outline" onclick="showCh(15)">← Rozdział 15</button>
+    <button class="btn btn-purple" onclick="nextCh(16)">Rozdział 17: Incident Response →</button>
+  </div>
+</div>
+
+<div class="chapter" id="ch-17">
+  <div class="chapter-header">
+    <div class="chapter-badge"><span class="cbadge-num">ROZDZIAŁ 17 / 18</span><span class="tag tg">Działanie</span><span class="tag tp">Forensics</span></div>
+    <h2 class="chapter-title">🆘 Incident Response — <span class="accent">co robić po ataku, forensics i odzyskiwanie kont</span></h2>
+    <div class="chapter-meta"><span class="cmeta">⏱ ~25 min</span><span class="cmeta">📊 Zaawansowany</span></div>
+  </div>
+  <div class="content-block">
+    <h3>Fazy Incident Response (IR)</h3>
+    <div class="steps-list">
+      <div class="step-row"><div class="step-circle">1</div><p><strong>Identyfikacja</strong> — rozpoznaj incydent. Sygnały: nieautoryzowane logowanie, zmienione hasło, brakujące skiny, wiadomości których nie wysłałeś, alerty z platformy.</p></div>
+      <div class="step-row"><div class="step-circle">2</div><p><strong>Powstrzymanie</strong> — ogranicz dalsze szkody. Zmień hasła, wyloguj wszystkie sesje, odwołaj tokeny OAuth, zablokuj karty płatnicze jeśli były powiązane.</p></div>
+      <div class="step-row"><div class="step-circle">3</div><p><strong>Eliminacja</strong> — usuń przyczynę. Pełne skanowanie systemu (Malwarebytes + Defender). W poważnych przypadkach rozważ reinstalację systemu. Zmień hasła na WSZYSTKICH kontach.</p></div>
+      <div class="step-row"><div class="step-circle">4</div><p><strong>Odzyskiwanie</strong> — kontakt z supportem platform, dokumentacja strat, zgłoszenia do CERT i supportu platformy.</p></div>
+      <div class="step-row"><div class="step-circle">5</div><p><strong>Lekcje wyciągnięte</strong> — co poszło nie tak? Wdróż brakujące zabezpieczenia zanim nastąpi kolejny incydent.</p></div>
+    </div>
+  </div>
+  <div class="content-block">
+    <h3>Zbieranie dowodów — podstawy forensics</h3>
+    <p>Jeśli planujesz zgłoszenie do organów ścigania lub support platformy, potrzebujesz dowodów. Zbierz je <strong>zanim</strong> cokolwiek usuniesz lub zablokujesz.</p>
+    <div class="tool-list">
+      <div class="tool-item"><div class="tool-name">Screenshoty pełnoekranowe</div><span class="tool-badge tb-free">Win+Shift+S</span><div class="tool-desc">Zawsze pełny ekran — widoczny nick sprawcy, data, godzina, treść. Nie kadruj — pełny ekran ma więcej wartości dowodowej.</div></div>
+      <div class="tool-item"><div class="tool-name">Steam Transaction History</div><span class="tool-badge tb-free">Wbudowany</span><div class="tool-desc">Steam → Konto → Historia transakcji. Eksportuj CSV. Pokazuje co, kiedy i kto odebrał Twoje przedmioty.</div></div>
+      <div class="tool-item"><div class="tool-name">Windows Event Viewer</div><span class="tool-badge tb-free">eventvwr.msc</span><div class="tool-desc">Windows Logs → Security. ID 4624 = logowanie, 4625 = błędna próba, 4688 = nowy proces. Cenne przy analizie malware.</div></div>
+    </div>
+    <div class="code-block" data-lang="powershell">
+<code><span class="cm"># Eksport logów bezpieczeństwa Windows (jako administrator)</span>
+<span class="fn">Get-WinEvent</span> -FilterHashtable @{LogName=<span class="str">'Security'</span>;Id=<span class="num">4688</span>} -MaxEvents <span class="num">500</span> `
+  | <span class="fn">Select-Object</span> TimeCreated, Message | <span class="fn">Export-Csv</span> <span class="str">"procesy.csv"</span>
+
+<span class="cm"># Programy startujące z systemem (poszukaj podejrzanych wpisów)</span>
+<span class="fn">Get-CimInstance</span> Win32_StartupCommand `
+  | <span class="fn">Select-Object</span> Name, Command, Location | <span class="fn">Format-List</span></code>
+    </div>
+  </div>
+  <div class="content-block">
+    <h3>Odzyskiwanie konta Steam po przejęciu</h3>
+    <div class="steps-list">
+      <div class="step-row"><div class="step-circle">1</div><p><strong>help.steampowered.com</strong> → "Moje konto" → "Nie mogę zalogować się" → "Ktoś uzyskał dostęp do mojego konta".</p></div>
+      <div class="step-row"><div class="step-circle">2</div><p>Podaj e-mail rejestracyjny, historię zakupów, numer karty jeśli była powiązana — Steam weryfikuje tożsamość przez te dane bez dostępu do e-maila.</p></div>
+      <div class="step-row"><div class="step-circle">3</div><p>Opisz sytuację, dołącz screenshoty transakcji. Steam może cofnąć kradzież inventory jeśli zgłoszenie jest szybkie (trade hold pomaga).</p></div>
+      <div class="step-row"><div class="step-circle">4</div><p><strong>Ważne:</strong> Steam nie odzyska skinów sprzedanych przez Market — tylko przez API trade. Dlatego szybkość reakcji jest kluczowa.</p></div>
+    </div>
+  </div>
+  <div class="chapter-nav">
+    <button class="btn btn-outline" onclick="showCh(16)">← Rozdział 16</button>
+    <button class="btn btn-purple" onclick="nextCh(17)">Rozdział 18: Checklista →</button>
+  </div>
+</div>
+
+<div class="chapter" id="ch-18">
+  <div class="chapter-header">
+    <div class="chapter-badge"><span class="cbadge-num">ROZDZIAŁ 18 / 18</span><span class="tag tg">Finał</span><span class="tag tp">Checklista</span></div>
+    <h2 class="chapter-title">✅ Security Hardening — <span class="accent">kompletna checklista dla gracza</span></h2>
+    <div class="chapter-meta"><span class="cmeta">⏱ ~20 min</span><span class="cmeta">📊 Wszystkie poziomy</span></div>
+  </div>
+  <div class="content-block">
+    <h3>Gratulacje — ukończyłeś zaawansowany ebook GameGuard 🎉</h3>
+    <p>Przeszedłeś przez wszystkie 18 rozdziałów — od ekonomii dark webu, przez kryptografię haseł, FIDO2, analizę malware, OSINT, aż po incident response. Czas zamknąć wiedzę w praktyczną checklistę.</p>
+  </div>
+  <div class="content-block">
+    <h3>🔐 Poziom 1 — Fundament (zrób DZIŚ)</h3>
+    <div class="steps-list">
+      <div class="step-row"><div class="step-circle">□</div><p>Zainstaluj <strong>Bitwarden</strong> lub KeePassXC. Przenieś hasła do gier. Włącz autouzupełnianie.</p></div>
+      <div class="step-row"><div class="step-circle">□</div><p>Włącz <strong>2FA (TOTP)</strong> na Steam, Epic, Riot, Discord i e-mailu. Użyj Authy lub Bitwarden TOTP.</p></div>
+      <div class="step-row"><div class="step-circle">□</div><p>Zapisz <strong>kody zapasowe</strong> offline — w menedżerze haseł lub wydrukowane w bezpiecznym miejscu.</p></div>
+      <div class="step-row"><div class="step-circle">□</div><p>Sprawdź <strong>haveibeenpwned.com</strong> i zmień hasła na kontach z wycieków.</p></div>
+      <div class="step-row"><div class="step-circle">□</div><p>Zainstaluj <strong>uBlock Origin</strong>. Odinstaluj nieużywane rozszerzenia przeglądarki.</p></div>
+    </div>
+  </div>
+  <div class="content-block">
+    <h3>🛡️ Poziom 2 — Ochrona kont (ten tydzień)</h3>
+    <div class="steps-list">
+      <div class="step-row"><div class="step-circle">□</div><p>Przejrzyj <strong>aktywne sesje</strong> Steam i Discord. Wyloguj nieznane urządzenia.</p></div>
+      <div class="step-row"><div class="step-circle">□</div><p>Przejrzyj <strong>autoryzowane aplikacje Discord</strong> — odwołaj dostęp aplikacjom których nie rozpoznajesz.</p></div>
+      <div class="step-row"><div class="step-circle">□</div><p>Ustaw <strong>prywatny profil Steam</strong> dla nieznajomych (inventory, gry, znajomi).</p></div>
+      <div class="step-row"><div class="step-circle">□</div><p>Wyłącz <strong>DM od nieznajomych</strong> na Discordzie (Ustawienia → Prywatność i bezpieczeństwo).</p></div>
+      <div class="step-row"><div class="step-circle">□</div><p>Ustaw <strong>dedykowany e-mail</strong> tylko do gier — bez prawdziwego imienia w adresie.</p></div>
+    </div>
+  </div>
+  <div class="content-block">
+    <h3>🔬 Poziom 3 — Zaawansowany hardening (ten miesiąc)</h3>
+    <div class="steps-list">
+      <div class="step-row"><div class="step-circle">□</div><p>Rozważ <strong>klucz sprzętowy FIDO2</strong> (YubiKey Security Key ~100 zł) dla kont o wysokiej wartości.</p></div>
+      <div class="step-row"><div class="step-circle">□</div><p>Utwórz <strong>osobne profile przeglądarki</strong>: Gaming / Bankowość / Codzienne przeglądanie.</p></div>
+      <div class="step-row"><div class="step-circle">□</div><p>Ustaw <strong>wirtualną kartę Revolut</strong> z miesięcznym limitem wyłącznie do zakupów w grach.</p></div>
+      <div class="step-row"><div class="step-circle">□</div><p>Weryfikuj graczy przez <strong>SteamRep.com</strong> przed każdą większą transakcją skinami.</p></div>
+      <div class="step-row"><div class="step-circle">□</div><p>Regularnie skanuj system <strong>Malwarebytes</strong> (tryb darmowy) jako uzupełnienie Windows Defender.</p></div>
+    </div>
+  </div>
+  <div class="content-block">
+    <h3>Twój arsenał narzędzi</h3>
+    <div class="tool-list">
+      <div class="tool-item"><div class="tool-name">Bitwarden</div><span class="tool-badge tb-free">Darmowy</span><span class="tool-badge tb-os">Open Source</span><div class="tool-desc">Menedżer haseł. AES-256, zero-knowledge. bitwarden.com</div></div>
+      <div class="tool-item"><div class="tool-name">uBlock Origin</div><span class="tool-badge tb-free">Darmowy</span><span class="tool-badge tb-os">Open Source</span><div class="tool-desc">Blokuje reklamy, malvertising, złośliwe skrypty. Jedno niezbędne rozszerzenie.</div></div>
+      <div class="tool-item"><div class="tool-name">haveibeenpwned.com</div><span class="tool-badge tb-free">Darmowy</span><div class="tool-desc">Sprawdź wycieki e-maila. Włącz powiadomienia o nowych wyciekach.</div></div>
+      <div class="tool-item"><div class="tool-name">VirusTotal</div><span class="tool-badge tb-free">Darmowy</span><div class="tool-desc">Skanuj każdy pobrany plik przed uruchomieniem. virustotal.com</div></div>
+      <div class="tool-item"><div class="tool-name">SteamRep</div><span class="tool-badge tb-free">Darmowy</span><div class="tool-desc">Weryfikacja graczy przed transakcjami skinami. steamrep.com</div></div>
+      <div class="tool-item"><div class="tool-name">CERT Polska</div><span class="tool-badge tb-free">Darmowy</span><div class="tool-desc">Zgłaszanie incydentów. incydent.cert.pl</div></div>
+    </div>
+  </div>
+  <div class="infobox success">
+    <div class="infobox-title">🎓 Ebook ukończony — co dalej?</div>
+    <p>Wróć do <strong>Kursu GameGuard</strong> (18 modułów z quizami) jeśli jeszcze go nie ukończyłeś — albo podziel się GameGuard ze znajomymi, którzy grają online. Każdy gracz który przejdzie kurs jest lepiej chroniony.</p>
+  </div>
+  <div class="chapter-nav">
+    <button class="btn btn-outline" onclick="showCh(17)">← Rozdział 17</button>
+    <a href="kurs.html" class="btn btn-green">🛡️ Przejdź do Kursu →</a>
+  </div>
+</div>
+
+  </main>
+</div><!-- /ebook-layout -->
+
+<!-- FOOTER -->
+<footer id="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand-mini">
+        <a href="index.html" style="display:flex;align-items:center;gap:.6rem;text-decoration:none"><svg width="28" height="32" viewBox="0 0 40 46" fill="none"><path d="M20 2L4 9V22C4 31.5 11 40.3 20 44C29 40.3 36 31.5 36 22V9L20 2Z" fill="rgba(0,210,255,0.12)" stroke="#00d2ff" stroke-width="1.5"/><path d="M15.5 21.5L18.5 24.5L25 18" stroke="#00ff88" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="font-family:var(--ff);font-size:.95rem;font-weight:700;letter-spacing:2px;color:var(--t1)">GAME<span style="color:var(--cyan)">GUARD</span></span></a>
+        <div class="footer-logos-mini"><img src="assets/img/logo-vizja.webp" alt="Uniwersytet Vizja"/><img src="assets/img/logo-ps.png" alt="Projekty Społeczne"/></div>
+        <a href="https://projektyspoleczne.vizja.pl/" target="_blank" rel="noopener" style="font-family:var(--fm);font-size:.62rem;color:var(--cyan)">projektyspoleczne.vizja.pl ↗</a>
+      </div>
+      <div class="footer-col"><h4>Nawigacja</h4><ul><li><a href="index.html">Strona Główna</a></li><li><a href="kurs.html">Kurs</a></li><li><a href="ebook.html">Ebook</a></li><li><a href="o-projekcie.html">O Projekcie</a></li></ul></div>
+    </div>
+    <div class="footer-bottom2">
+      <p>© 2025 GameGuard · Projekt Społeczny Studenta Uniwersytetu Vizja</p>
+      <p><a href="https://projektyspoleczne.vizja.pl/" target="_blank" rel="noopener">projektyspoleczne.vizja.pl</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+let readList = JSON.parse(localStorage.getItem('gg_ebook')||'[]');
+
+function updateProgress(){
+  const p=Math.round(readList.length/18*100);
+  document.getElementById('progress-fill').style.width=p+'%';
+  document.getElementById('progress-label').textContent=readList.length+' / 18 przeczytanych';
+  document.querySelectorAll('.sidebar-item').forEach(i=>{
+    const m=parseInt(i.dataset.ch);
+    i.classList.toggle('done',readList.includes(m));
+  });
+}
+
+function showCh(n){
+  document.querySelectorAll('.chapter').forEach(c=>c.classList.remove('active'));
+  document.getElementById('ch-'+n).classList.add('active');
+  document.querySelectorAll('.sidebar-item').forEach(i=>i.classList.toggle('active',parseInt(i.dataset.ch)===n));
+  window.scrollTo({top:0,behavior:'smooth'});
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebar-overlay').classList.remove('open');
+}
+
+function nextCh(cur){
+  if(!readList.includes(cur)){readList.push(cur);localStorage.setItem('gg_ebook',JSON.stringify(readList));updateProgress();}
+  if(cur<18)showCh(cur+1);
+}
+
+function toggleSidebar(){
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sidebar-overlay').classList.toggle('open');
+}
+document.getElementById('sidebar-overlay').addEventListener('click',()=>{
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebar-overlay').classList.remove('open');
+});
+document.getElementById('hamburger').addEventListener('click',function(){
+  this.classList.toggle('open');
+  document.getElementById('mobile-menu').classList.toggle('open');
+});
+
+updateProgress();
+</script>
+</body>
+</html>
